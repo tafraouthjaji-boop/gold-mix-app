@@ -59,11 +59,11 @@ tfoot td:first-child{grid-column:1/-1;font-size:16px;padding-bottom:4px}tfoot .p
 #lock input{font-size:30px;letter-spacing:12px;text-align:center;width:220px;padding:12px;border-radius:12px;border:2px solid #f5b81c;background:#292524;color:#fff}#lock button{width:220px;font-size:18px}#lock .lsw{margin:4px auto;justify-content:center;display:flex}#lock .lsw button{width:auto;min-width:64px;padding:9px 18px;font-size:16px}#lock .sec{background:none;color:#d6d3d1;font-size:14px;text-decoration:underline}
 .lg{flex:none}.lsw{display:inline-flex;gap:4px;margin-inline-start:auto}.lsw button{width:auto;padding:5px 9px;font-size:13px;background:#44403c;color:#e7e5e4;border-radius:8px;font-weight:700}.lsw button.on{background:#f5b81c;color:#1c1917}
 .lg svg{width:38px;height:38px;vertical-align:middle}body.db header{background:#4a0f22;border-bottom-color:#e8c872}body.db button.p,body.db button:not([class]){background:#7a1230}body.db .lsw button.on{background:#e8c872;color:#4a0f22}body.db #lock{background:#2a0a14}body.db #lock input{border-color:#e8c872}
-#shopbar{display:flex;gap:8px;padding:8px 12px 2px}#shopbar button{flex:1;font-size:17px;font-weight:700;padding:10px;border-radius:12px;background:#e7e5e4;color:#57534e}#shopbar button.on{background:#f5b81c;color:#1c1917}body.db #shopbar button.on{background:#7a1230;color:#f5e6b3}</style></head><body><div id="lock"></div>
+#shopbar{display:flex;gap:8px;padding:8px 12px 2px}#shopbar button{flex:1;font-size:17px;font-weight:700;padding:10px;border-radius:12px;background:#e7e5e4;color:#57534e}#shopbar button.on{background:#f5b81c;color:#1c1917}body.db #shopbar button.on{background:#7a1230;color:#f5e6b3}body.nobuy [data-l="ثمن الشراء"],body.nobuy [data-l="مجموع الشراء"],body.nobuy [data-l="الربح"],body.nobuy [data-l="الشراء"],body.nobuy #bulbl,body.nobuy .wrap thead th:nth-child(5),body.nobuy .wrap thead th:nth-child(7),body.nobuy .wrap thead th:nth-child(9),body.nobuy .wrap tfoot td:nth-child(5),body.nobuy .wrap tfoot td:nth-child(7),body.nobuy .wrap tfoot td:nth-child(9){display:none!important}</style></head><body><div id="lock"></div>
 <header><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#1c1917" stroke="url(#gmg)" stroke-width="5"/><path d="M60 22l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z" fill="url(#gmg)" opacity=".25"/><text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="42" fill="url(#gmg)">GM</text><text x="60" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#f5b81c">GOLD MIX</text></svg></span> Gold Mix · الستوك</header><div id="cld" style="text-align:center;font-size:12px;color:#78716c;padding:2px"></div>
 <div class="bar top"><input type="search" id="q" placeholder="🔍 قلب على منتج"><button class="p" onclick="add()">+ منتج جديد</button><button class="p" onclick="cam.click()">📷 صوّر البون</button><button class="p" onclick="openOrd()">🧾 طلبية / فاتورة</button><button class="p" onclick="openIn()">📥 الطلبيات</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><button class="g" onclick="openCat()">🌐 كتالوج</button><button class="g" onclick="openBons()">📚 البونات</button><button class="g" onclick="setKey()">⚙</button><button class="g" onclick="exp()">⬇ نسخة</button></div>
 <div class="opt">
-<label>ثمن الشراء ديال: <select id="bu"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label>
+<label id="bulbl">ثمن الشراء ديال: <select id="bu"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label>
 <label>ثمن البيع ديال: <select id="su"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label></div>
 <div class="wrap"><table><thead><tr>
 <th>المنتج</th><th>عدد الباكيات</th><th>الحبات فكل باكي</th><th>مجموع الحبات</th><th>ثمن الشراء</th><th>ثمن البيع</th><th>مجموع الشراء</th><th>مجموع البيع</th><th>الربح</th><th></th></tr></thead>
@@ -73,7 +73,7 @@ tfoot td:first-child{grid-column:1/-1;font-size:16px;padding-bottom:4px}tfoot .p
 <div class="bar"><button onclick="okImp()"><svg width="48" height="48" viewBox="0 0 64 64" style="display:block;margin:0 auto 8px"><circle cx="32" cy="32" r="29" fill="none" stroke="#f5b81c" stroke-width="5"/><path d="M19 33l10 10 17-21" fill="none" stroke="#f5b81c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg> دخل للستوك</button><button class="g" onclick="ov.classList.remove('on')">إلغاء</button></div></div></div>
 <div class="ov" id="ov2"><div class="box" id="mbox"></div></div><input type="file" id="pf" accept="image/*" capture="environment" hidden><input type="file" id="pf2" accept="image/*" hidden>
 <script>
-const SHOP=localStorage.getItem('gm_shop')==='db'?'db':'gm',SX=SHOP=='db'?'_db':'',BRN=SHOP=='db'?'Dibala':'Gold Mix',BRU=BRN.toUpperCase(),SID=SHOP=='db'?'dibala':'main';
+const SHOP=localStorage.getItem('gm_shop')==='db'?'db':'gm',SX=SHOP=='db'?'_db':'',BRN=SHOP=='db'?'Dibala':'Gold Mix',BRU=BRN.toUpperCase(),SID=SHOP=='db'?'dibala':'main';if(SHOP=='db')document.body.classList.add('nobuy');
 const K='stock_rows_v1'+SX,O='stock_opts_v1'+SX;
 let rows=JSON.parse(localStorage.getItem(K)||'null')||(SHOP=='db'?[{n:'',p:'',k:'',b:'',s:''}]:[{n:'Bimo',p:10,k:24,b:1.5,s:2}]);
 let o=JSON.parse(localStorage.getItem(O)||'{"bu":"piece","su":"piece"}');
@@ -343,7 +343,7 @@ function switchShop(x){if(x===SHOP)return;try{localStorage.setItem('gm_shop',x)}
 </script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-8';
+const GMV='2026-11-29-9';
 (function(){let busy=false;
 async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
 if(typeof gmBusy=='function'&&gmBusy())return;
