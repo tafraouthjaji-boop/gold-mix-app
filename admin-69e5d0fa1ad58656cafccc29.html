@@ -83,7 +83,7 @@ const sell=o.su=='pack'?(+r.p||0)*(+r.s||0):pc*(+r.s||0);const hb=(+r.b||0)>0;re
 function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(O,JSON.stringify(o));typeof touch=='function'&&touch()}
 function render(){const t=q.value.toLowerCase();let tgx=0,tp=0,tpc=0,tb=0,ts=0;
 tbEl.innerHTML=rows.map((r,i)=>{if(t&&!r.n.toLowerCase().includes(t))return'';const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tgx+=c.g;
-return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button><button class="cb" onclick="gal(${i})">🖼</button></td>
+return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button><button class="cb" onclick="gal(${i})">🖼</button>${r.img?`<button class="cb" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">🗑</button>`:''}</td>
 <td data-l="عدد الباكيات"><input type="number" inputmode="decimal" value="${r.p}" oninput="ed(${i},'p',this.value)"></td>
 <td data-l="حبات/باكي"><input type="number" inputmode="decimal" value="${r.k}" oninput="ed(${i},'k',this.value)"></td>
 <td class="n" data-l="مجموع الحبات" id="c${i}">${f(c.pc)}</td>
@@ -137,6 +137,7 @@ save();ov.classList.remove('on');render();alert('تزادو '+n+' منتجات �
 let phi=-1;
 function photo(i){phi=i;pf.click()}
 function gal(i){phi=i;pf2.click()}
+function delph(i){if(!confirm('مسح التصويرة؟'))return;delete rows[i].img;save();render();if(fromCat)openCat();else ov2.classList.remove('on')}
 pf.onchange=pf2.onchange=function(){const inp=this;const fl=inp.files[0];if(!fl)return;const idx=phi;const rd=new FileReader();rd.onerror=()=>alert('الصورة ما تقراتش، عاود');rd.onload=()=>{inp.value='';const im=new Image();im.onerror=()=>alert('الصورة ما تقراتش، عاود');im.onload=()=>{const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,m=480,sc=Math.min(1,m/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*sc)),h=Math.max(1,Math.round(ih*sc));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);const id=x.getImageData(0,0,w,h),d=id.data;let t=0,n=0;for(let k=0;k<d.length;k+=148){t+=d[k]*.3+d[k+1]*.59+d[k+2]*.11;n++}
 const mean=t/n;if(mean<3){alert('الصورة خرجات سوداء، عاود');return}
 if(mean<95){const g=Math.max(.35,Math.min(1,Math.log(.42)/Math.log(mean/255))),L=new Uint8Array(256);for(let k=0;k<256;k++)L[k]=Math.round(255*Math.pow(k/255,g));for(let k=0;k<d.length;k+=4){d[k]=L[d[k]];d[k+1]=L[d[k+1]];d[k+2]=L[d[k+2]]}x.putImageData(id,0,0)}
@@ -202,7 +203,7 @@ rows.map((r,i)=>{if(!r.n)return'';const ok=+r.s>0;const k=+r.k||1,pc=o.su=='pack
 return `<div class="cc ${r.hide||!ok?'off':''}"><label class="ck"><input type="checkbox" ${!r.hide&&ok?'checked':''} ${ok?'':'disabled'} onchange="rows[${i}].hide=!this.checked;save();openCat()"></label>
 <div class="ci">${r.img?`<img src="${r.img}">`:'<div class="np">📦</div>'}</div>
 <div class="cn"><b>${r.n}</b><div class="sm2">${ok?f(Math.round(pc*100)/100)+' DH للحبة · '+f(Math.round(pc*k*100)/100)+' DH للباكي':'⚠ حط ثمن البيع فالجدول'}</div>
-<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">🖼 من الگاليري</button></div></div>`}).join('')+
+<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">🖼 من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">🗑 مسح التصويرة</button>`:''}</div></div>`}).join('')+
 `<div class="bar" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button onclick="pubCat()">🚀 نشر الكتالوج (${vis} منتج)</button><button class="g" onclick="fromCat=false;ov2.classList.remove('on')">سد</button></div>`}
 function catItems(){return rows.filter(r=>r.n&&+r.s>0&&!r.hide).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}})}
 async function pubCat(){const it=catItems();if(!it.length){alert('ما كاين حتى منتج بثمن البيع');return}
