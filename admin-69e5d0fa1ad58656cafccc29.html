@@ -1,0 +1,168 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Gold Mix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f3f5f9;color:#1b2430}
+header{background:#1c1917;border-bottom:3px solid #f5b81c;display:flex;align-items:center;gap:10px;color:#fff;padding:12px 14px;font-size:19px;font-weight:700}
+.bar{display:flex;gap:8px;padding:10px;flex-wrap:wrap;align-items:center}
+.bar input[type=search]{flex:1;min-width:140px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{background:#a16207;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:16px}
+button.g{background:#e2e8f0;color:#1b2430}button.x{background:#fee2e2;color:#b91c1c;padding:4px 6px;font-size:12px}
+.wrap{overflow-x:auto;padding:0 10px}
+table{border-collapse:collapse;width:100%;min-width:0;background:#fff;border-radius:8px;overflow:hidden}
+th{background:#fdf3d7;font-size:10px;padding:6px 2px}
+td{border-top:1px solid #e5e9f0;padding:4px}
+td input{width:100%;min-width:42px;padding:7px 1px;font-size:14px!important;border:1px solid #d5dbe5;border-radius:6px;font-size:16px;text-align:center}
+td.n{text-align:center;font-weight:600;font-size:13px;padding:2px}
+td.name input{text-align:right;min-width:70px}
+.profit{color:#15803d}.loss{color:#b91c1c}
+tfoot td{background:#f1f5f9;font-weight:700;font-size:13px;text-align:center;padding:8px 2px}
+.opt{font-size:13px;color:#475569;padding:0 10px 8px}.opt label{margin-inline-end:12px}
+select{padding:4px;font-size:14px}
+
+.ov{position:fixed;inset:0;background:#0007;display:none;z-index:9;overflow:auto}.ov.on{display:block}
+.box{background:#fff;margin:10px;border-radius:12px;padding:12px}
+.it{border:1px solid #d5dbe5;border-radius:10px;padding:8px;margin:8px 0}
+.it .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.it .r label{font-size:12px;flex:1;min-width:70px}
+.it input[type=text],.it input[type=number],.it input:not([type]){width:100%;padding:7px;border:1px solid #d5dbe5;border-radius:6px;font-size:16px}
+.warn{background:#fef3c7;border-radius:6px;padding:6px;font-size:13px;margin-top:6px}.ok{background:#dcfce7;border-radius:6px;padding:6px;font-size:13px;margin-top:6px}.nw{background:#e0e7ff;border-radius:6px;padding:6px;font-size:13px;margin-top:6px}
+
+.th{width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle}.cb{padding:4px 6px;font-size:13px;background:#e2e8f0;color:#1b2430;margin-top:3px}
+.pos{position:relative;width:300px;margin:8px auto;border-radius:14px;overflow:hidden;background:#111}.pos img{width:100%;display:block}
+.pos .pr{position:absolute;bottom:10px;inset-inline-start:10px;background:#dc2626;color:#fff;font-weight:800;font-size:30px;padding:4px 14px;border-radius:10px}
+.pos .nm{position:absolute;top:0;left:0;right:0;background:#0009;color:#fff;padding:6px;text-align:center;font-weight:700}
+.bon{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#fff}.bon h3{margin:0;color:#a16207;border-bottom:3px solid #a16207;padding-bottom:6px}
+.bon table{min-width:0;width:100%;font-size:14px}.bon td,.bon th{border:1px solid #cbd5e1;padding:5px;text-align:center}.bon .tot{background:#a16207;color:#fff;font-weight:800;padding:8px;margin-top:8px;border-radius:6px;display:flex;justify-content:space-between}
+.lg svg{width:38px;height:38px;vertical-align:middle}</style></head><body>
+<header><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#1c1917" stroke="url(#gmg)" stroke-width="5"/><path d="M60 22l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z" fill="url(#gmg)" opacity=".25"/><text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="42" fill="url(#gmg)">GM</text><text x="60" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#f5b81c">GOLD MIX</text></svg></span> Gold Mix · الستوك</header>
+<div class="bar"><input type="search" id="q" placeholder="🔍 قلب على منتج"><button onclick="add()">+ منتج جديد</button><button onclick="cam.click()">📷 صوّر البون</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><button onclick="openOrd()">🧾 طلبية / فاتورة</button><button onclick="openIn()">📥 الطلبيات (أونلاين)</button><button class="g" onclick="expCat()">🌐 كتالوج</button><button class="g" onclick="openBons()">📚 البونات</button><button class="g" onclick="setKey()">⚙</button><button class="g" onclick="exp()">⬇ نسخة احتياطية</button></div>
+<div class="opt">
+<label>ثمن الشراء ديال: <select id="bu"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label>
+<label>ثمن البيع ديال: <select id="su"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label></div>
+<div class="wrap"><table><thead><tr>
+<th>المنتج</th><th>عدد الباكيات</th><th>الحبات فكل باكي</th><th>مجموع الحبات</th><th>ثمن الشراء</th><th>ثمن البيع</th><th>مجموع الشراء</th><th>مجموع البيع</th><th>الربح</th><th></th></tr></thead>
+<tbody id="tb"></tbody>
+<tfoot><tr><td>المجموع</td><td id="tp"></td><td></td><td id="tpc"></td><td></td><td></td><td id="tb2"></td><td id="ts"></td><td id="tg"></td><td></td></tr></tfoot></table></div>
+<div class="ov" id="ov"><div class="box"><b>راجع السلعة قبل ما تدخل للستوك</b><div id="rv"></div>
+<div class="bar"><button onclick="okImp()">✅ دخل للستوك</button><button class="g" onclick="ov.classList.remove('on')">إلغاء</button></div></div></div>
+<div class="ov" id="ov2"><div class="box" id="mbox"></div></div><input type="file" id="pf" accept="image/*" capture="environment" hidden>
+<script>
+const K='stock_rows_v1',O='stock_opts_v1';
+let rows=JSON.parse(localStorage.getItem(K)||'null')||[{n:'Bimo',p:10,k:24,b:1.5,s:2}];
+let o=JSON.parse(localStorage.getItem(O)||'{"bu":"piece","su":"piece"}');
+bu.value=o.bu;su.value=o.su;
+const f=x=>{x=Math.round((+x||0)*100)/100;return String(x)};
+function calc(r){const pc=(+r.p||0)*(+r.k||0);
+const buy=o.bu=='pack'?(+r.p||0)*(+r.b||0):pc*(+r.b||0);
+const sell=o.su=='pack'?(+r.p||0)*(+r.s||0):pc*(+r.s||0);const hb=(+r.b||0)>0;return{pc,buy,sell,hb,g:hb?sell-buy:null}}
+function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(O,JSON.stringify(o))}
+function render(){const t=q.value.toLowerCase();let tgx=0,tp=0,tpc=0,tb=0,ts=0;
+tbEl.innerHTML=rows.map((r,i)=>{if(t&&!r.n.toLowerCase().includes(t))return'';const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tgx+=c.g;
+return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button></td>
+<td><input type="number" inputmode="decimal" value="${r.p}" oninput="ed(${i},'p',this.value)"></td>
+<td><input type="number" inputmode="decimal" value="${r.k}" oninput="ed(${i},'k',this.value)"></td>
+<td class="n" id="c${i}">${f(c.pc)}</td>
+<td><input type="number" inputmode="decimal" value="${r.b}" oninput="ed(${i},'b',this.value)"></td>
+<td><input type="number" inputmode="decimal" value="${r.s}" oninput="ed(${i},'s',this.value)"></td>
+<td class="n" id="b${i}">${f(c.buy)}</td><td class="n" id="s${i}">${f(c.sell)}</td>
+<td class="n ${c.g>=0||!c.hb?'profit':'loss'}" id="g${i}">${c.hb?f(c.g):'-'}</td>
+<td><button class="x" onclick="del(${i})">✕</button></td></tr>`}).join('');
+tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tgx);tg_.className=tgx>=0?'profit':'loss'}
+const tbEl=document.getElementById('tb'),tp_=document.getElementById('tp'),tpc_=document.getElementById('tpc'),tb_=document.getElementById('tb2'),ts_=document.getElementById('ts'),tg_=document.getElementById('tg');
+function ed(i,k,v){rows[i][k]=k=='n'?v:v;save();const c=calc(rows[i]);
+if(k!='n'){document.getElementById('c'+i).textContent=f(c.pc);document.getElementById('b'+i).textContent=f(c.buy);document.getElementById('s'+i).textContent=f(c.sell);const g=document.getElementById('g'+i);g.textContent=c.hb?f(c.g):'-';g.className='n '+(c.g>=0||!c.hb?'profit':'loss');totals()}}
+function totals(){let tp=0,tpc=0,tb=0,ts=0,tg=0;rows.forEach(r=>{const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tg+=c.g});
+tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tg);tg_.className=tg>=0?'profit':'loss'}
+function add(){rows.push({n:'',p:'',k:'',b:'',s:''});q.value='';save();render();const a=document.querySelectorAll('td.name input');a[a.length-1].focus()}
+function del(i){if(confirm('مسح هاد المنتج؟')){rows.splice(i,1);save();render()}}
+bu.onchange=su.onchange=()=>{o={bu:bu.value,su:su.value};save();render()};
+q.oninput=render;
+function exp(){const b=new Blob([JSON.stringify({rows,o})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stock-backup.json';a.click()}
+const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;
+for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+function setKey(){const k=prompt('مفتاح Gemini (باش يقرا البون):',localStorage.getItem('gkey')||'');if(k!==null)localStorage.setItem('gkey',k.trim())}
+let imp=[];
+cam.onchange=async()=>{const fl=cam.files[0];if(!fl)return;let key=localStorage.getItem('gkey');
+if(!key){setKey();key=localStorage.getItem('gkey');if(!key)return}
+document.title='...';const bar=document.querySelector('header');const hb=bar.innerHTML;bar.textContent='⏳ كنقرا البون...';
+try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(fl)});
+const prompt_='This is a supplier delivery note (bon). Extract every product line. Copy the product name/model EXACTLY as printed (keep every letter, digit, size, flavor); never merge or correct names. For each line give: name, packs (number of packs/cartons/boxes), per_pack (pieces per pack, 0 if not printed), unit_price (purchase price as printed, per piece or pack as printed), price_unit ("piece" or "pack"), uncertain (true if you are not sure about any value on that line). Use 0 for unreadable numbers.';
+const body={contents:[{parts:[{text:prompt_},{inline_data:{mime_type:fl.type||'image/jpeg',data:b64}}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},packs:{type:'NUMBER'},per_pack:{type:'NUMBER'},unit_price:{type:'NUMBER'},price_unit:{type:'STRING'},uncertain:{type:'BOOLEAN'}},required:['name','packs','per_pack','unit_price']}}}};
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+const arr=JSON.parse(j.candidates[0].content.parts[0].text);showImp(arr)}
+catch(e){alert('ما قدرناش نقراو البون: '+e.message+'\nتأكد من المفتاح ⚙ ولا عاود صور.')}
+bar.innerHTML=hb;cam.value=''};
+function showImp(arr){imp=arr.map(a=>{const n=norm(a.name);let exact=-1,near=-1;
+rows.forEach((r,i)=>{const m=norm(r.n);if(!m||!n)return;if(m==n)exact=i;else if(lev(m,n)<=2&&near<0)near=i});
+return{n:a.name,p:a.packs||0,k:a.per_pack||0,b:a.unit_price||0,s:'',bu:a.price_unit||'piece',unc:!!a.uncertain,exact,near,act:exact>=0?'merge':'new',inc:true}});
+drawImp();ov.classList.add('on')}
+function drawImp(){rv.innerHTML=imp.map((x,i)=>{let st='<div class="nw">🆕 منتج جديد</div>';
+if(x.exact>=0)st=`<div class="ok">كاين فالستوك بنفس السمية: <b>${rows[x.exact].n}</b><br><label><input type="radio" name="a${i}" ${x.act=='merge'?'checked':''} onchange="imp[${i}].act='merge'"> زيد على الكمية</label> <label><input type="radio" name="a${i}" ${x.act=='new'?'checked':''} onchange="imp[${i}].act='new'"> منتج بوحدو</label></div>`;
+else if(x.near>=0)st=`<div class="warn">⚠ السمية قريبة من <b>${rows[x.near].n}</b> (يمكن موديل آخر). ما غاديش نخلطوهم بوحدي.<br><label><input type="radio" name="a${i}" ${x.act=='new'?'checked':''} onchange="imp[${i}].act='new'"> منتج بوحدو (موديل آخر)</label> <label><input type="radio" name="a${i}" ${x.act=='merge'?'checked':''} onchange="imp[${i}].act='merge'"> هو نفسو، زيد على الكمية</label></div>`;
+return`<div class="it"><label><input type="checkbox" ${x.inc?'checked':''} onchange="imp[${i}].inc=this.checked"> دخلو</label> ${x.unc?'<b style="color:#b45309">⚠ القراية ماشي متأكدة، شوف مزيان</b>':''}
+<input value="${x.n.replace(/"/g,'&quot;')}" oninput="imp[${i}].n=this.value">
+<div class="r"><label>باكيات<input type="number" value="${x.p}" oninput="imp[${i}].p=this.value"></label><label>حبات/باكي<input type="number" value="${x.k}" oninput="imp[${i}].k=this.value"></label><label>ثمن الشراء (${x.bu=='pack'?'للباكي':'للحبة'})<input type="number" value="${x.b}" oninput="imp[${i}].b=this.value"></label><label>ثمن البيع<input type="number" value="" placeholder="من بعد" oninput="imp[${i}].s=this.value"></label></div>${st}</div>`}).join('')}
+function okImp(){let n=0;imp.forEach(x=>{if(!x.inc)return;n++;
+if(x.act=='merge'&&x.exact>=0||x.act=='merge'&&x.near>=0){const r=rows[x.exact>=0?x.exact:x.near];r.p=(+r.p||0)+(+x.p||0);if(x.k)r.k=x.k;if(x.b)r.b=x.b;if(x.s)r.s=x.s}
+else rows.push({n:x.n,p:x.p,k:x.k,b:x.b,s:x.s})});
+save();ov.classList.remove('on');render();alert('تزادو '+n+' منتجات للستوك. ما تنساش ثمن البيع.')}
+
+let pi=-1;
+function photo(i){pi=i;pf.click()}
+pf.onchange=()=>{const fl=pf.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const m=480,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);rows[pi].img=c.toDataURL('image/jpeg',.7);save();render();poster(pi)};im.src=URL.createObjectURL(fl);pf.value=''};
+function poster(i){const r=rows[i];const pr=o.su=='pack'?'':'';mbox.innerHTML=`<div class="pos"><div class="nm">${r.n}</div><img src="${r.img}"><div class="pr">${r.s?f(r.s)+' DH':'—'}</div></div>
+<div class="bar"><button onclick="dlPoster(${i})">⬇ حمل الصورة بالثمن</button><button class="g" onclick="rows[${i}].img=null;save();render();ov2.classList.remove('on')">مسح الصورة</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div><div style="font-size:12px;color:#64748b">الثمن كيتاخد من خانة ثمن البيع (${o.su=='pack'?'للباكي':'للحبة'}).</div>`;ov2.classList.add('on')}
+function dlPoster(i){const r=rows[i],im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.fillStyle='#0009';x.fillRect(0,0,c.width,c.height*.12);x.fillStyle='#fff';x.font='bold '+c.height*.07+'px sans-serif';x.textAlign='center';x.fillText(r.n,c.width/2,c.height*.085);
+const t=(r.s?f(r.s)+' DH':'');x.font='bold '+c.height*.12+'px sans-serif';const w=x.measureText(t).width+30;x.fillStyle='#dc2626';x.fillRect(10,c.height-c.height*.17,w,c.height*.15);x.fillStyle='#fff';x.textAlign='left';x.fillText(t,25,c.height-c.height*.04);
+const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',.9);a.download=r.n+'.jpg';a.click()};im.src=r.img}
+// orders / bons
+let bons=JSON.parse(localStorage.getItem('stock_bons_v1')||'[]'),od=null;
+const sb=()=>localStorage.setItem('stock_bons_v1',JSON.stringify(bons));
+function unitPrice(r){return o.su=='pack'?(+r.s||0)/(+r.k||1):(+r.s||0)}
+function openOrd(){od={cl:'',lines:[],st:'draft'};drawOrd();ov2.classList.add('on')}
+function drawOrd(){const tot=od.lines.reduce((a,l)=>a+l.q*l.pu,0);
+mbox.innerHTML=`<b>طلبية جديدة</b><input style="width:100%;padding:9px;margin:6px 0;font-size:16px" placeholder="سمية الكليان" value="${od.cl}" oninput="od.cl=this.value">
+<select id="sel" style="width:100%;padding:9px;font-size:16px"><option value="">+ زيد منتج...</option>${rows.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
+<div class="bon"><h3>BON DE COMMANDE</h3><div style="font-size:13px">${od.cl||'—'} · ${new Date().toLocaleDateString('fr-FR')}</div>
+<table><tr><th>المنتج</th><th>العدد</th><th>الوحدة</th><th>الثمن</th><th>المجموع</th><th></th></tr>
+${od.lines.map((l,i)=>`<tr><td>${l.n}</td><td><input type="number" style="width:52px" value="${l.q}" oninput="od.lines[${i}].q=+this.value;drawOrd()"></td>
+<td><select onchange="chU(${i},this.value)"><option value="pack" ${l.u=='pack'?'selected':''}>باكي</option><option value="piece" ${l.u=='piece'?'selected':''}>حبة</option></select></td>
+<td>${f(l.pu)}</td><td>${f(l.q*l.pu)}</td><td><button class="x" onclick="od.lines.splice(${i},1);drawOrd()">✕</button></td></tr>`).join('')}</table>
+<div class="tot"><span>Net à payer</span><span>${f(tot)} DH</span></div></div>
+<div class="bar"><button onclick="saveOrd()">💾 حفظ البون (باش نكملو من بعد)</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
+document.getElementById('sel').onchange=e=>{if(e.target.value==='')return;const r=rows[+e.target.value];const perPiece=unitPrice(r);od.lines.push({n:r.n,q:1,u:'pack',k:+r.k||1,pp:perPiece,pu:perPiece*(+r.k||1),ri:+e.target.value});drawOrd()}}
+function chU(i,u){const l=od.lines[i];l.u=u;l.pu=u=='pack'?l.pp*l.k:l.pp;drawOrd()}
+function saveOrd(){if(!od.lines.length){alert('زيد منتج');return}od.no='B'+String(bons.length+1).padStart(3,'0');od.d=Date.now();bons.push(od);sb();ov2.classList.remove('on');alert('تسجل البون '+od.no+'. المخزون ما تبدلش.')}
+function openBons(){mbox.innerHTML='<b>البونات</b>'+(bons.slice().reverse().map(b=>`<div class="it">${b.no} · ${b.cl||'—'} · ${f(b.lines.reduce((a,l)=>a+l.q*l.pu,0))} DH · ${new Date(b.d).toLocaleDateString('fr-FR')}</div>`).join('')||'<p>ما كاين حتى بون</p>')+'<div class="bar"><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';ov2.classList.add('on')}
+
+// catalog export + incoming orders
+function expCat(){const items=rows.filter(r=>r.n&&+r.s>0).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}});
+const t='window.CATALOG='+JSON.stringify({shop:'Store Me',phone:'212664874406',items:items})+';';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='catalog-data.js';a.click();
+alert('تحمل catalog-data.js ('+items.length+' منتج، بلا ثمن الشراء). صيفطو ليا باش نحطو فالكتالوج.')}
+let ins=JSON.parse(localStorage.getItem('stock_in_v1')||'[]');const si=()=>localStorage.setItem('stock_in_v1',JSON.stringify(ins));
+function parseOrd(t){const g=re=>{const m=t.match(re);return m?m[1].trim():''};const lines=[];
+t.split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s*(.+?)\s*\|\s*([\d.]+)\s*(باكي|حبة)/);if(m)lines.push({n:m[1],q:+m[2],u:m[3]=='باكي'?'pack':'piece'})});
+const ts=g(/TS:(\S+)/);return{cl:g(/الاسم:(.*)/),ph:g(/الهاتف:(.*)/),lines,t:ts?new Date(ts).getTime():Date.now(),done:false}}
+
+// online orders (Supabase)
+const SB='https://idzjboaqluomvbzghfdb.supabase.co',SK='sb_publishable_ieRhv3taGw5OfXSuBkxcUA_O9EniqEY';
+let sess=JSON.parse(localStorage.getItem('gm_sess')||'null');
+const hd=t=>({apikey:SK,Authorization:'Bearer '+(t||SK),'Content-Type':'application/json'});
+async function login(e,p){const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:hd(),body:JSON.stringify({email:e,password:p})});if(!r.ok)throw new Error('login');const j=await r.json();sess={t:j.access_token,r:j.refresh_token};localStorage.setItem('gm_sess',JSON.stringify(sess))}
+async function refresh(){const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:hd(),body:JSON.stringify({refresh_token:sess.r})});if(!r.ok){sess=null;localStorage.removeItem('gm_sess');throw new Error('exp')}const j=await r.json();sess={t:j.access_token,r:j.refresh_token};localStorage.setItem('gm_sess',JSON.stringify(sess))}
+async function api(path,opt){opt=opt||{};let r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{...hd(sess&&sess.t),...(opt.headers||{})}});if(r.status==401&&sess){await refresh();r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{...hd(sess.t),...(opt.headers||{})}})}return r}
+let onl=[];
+async function openIn(){ov2.classList.add('on');
+if(!sess){mbox.innerHTML='<b>🔐 دخول الطلبيات</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><input id="lp" type="password" placeholder="كلمة السر" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';return}
+mbox.innerHTML='<b>⏳ كنجيب الطلبيات...</b>';
+try{const r=await api('orders?select=*&order=created_at.desc');if(!r.ok)throw new Error(r.status);onl=await r.json();drawIn()}catch(e){mbox.innerHTML='<b>ما قدرناش نجيبو الطلبيات</b><div class="bar"><button onclick="openIn()">عاود</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}}
+async function doLogin(){try{await login(le.value,lp.value);openIn()}catch(e){alert('كلمة السر غلط')}}
+function drawIn(){mbox.innerHTML='<b>📥 الطلبيات د الكليانات (من الجديد للقديم)</b>'+(onl.map((x,i)=>`<div class="it" style="${x.done?'opacity:.5':''}"><b>${x.client_name}</b> ${x.phone||''} · ${new Date(x.created_at).toLocaleString('fr-FR')}<br>${x.lines.map(l=>`${l.n}: ${l.q} ${l.u=='pack'?'باكي':'حبة'}`).join('<br>')}
+<div class="bar"><button onclick="toBon(${i})">🧾 دير بون</button><button class="g" onclick="markDone(${i})">${x.done?'رجع':'تم ✓'}</button></div></div>`).join('')||'<p>ما كاين حتى طلبية</p>')+'<div class="bar"><button class="g" onclick="openIn()">🔄 جدد</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
+async function markDone(i){const x=onl[i];await api('orders?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({done:!x.done}),headers:{Prefer:'return=minimal'}});x.done=!x.done;drawIn()}
+function toBon(i){const x=onl[i];od={cl:x.client_name,lines:[],st:'draft'};x.lines.forEach(l=>{const ri=rows.findIndex(r=>norm(r.n)==norm(l.n));if(ri<0){od.lines.push({n:l.n+' ⚠',q:l.q,u:l.u,k:1,pp:0,pu:0,ri:-1});return}const r=rows[ri],pp=unitPrice(r),k=+r.k||1;od.lines.push({n:r.n,q:l.q,u:l.u,k:k,pp:pp,pu:l.u=='pack'?pp*k:pp,ri:ri})});drawOrd()}
+render();
+</script></body></html>
