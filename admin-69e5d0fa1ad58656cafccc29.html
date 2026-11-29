@@ -134,9 +134,9 @@ if(x.act=='merge'&&x.exact>=0||x.act=='merge'&&x.near>=0){const r=rows[x.exact>=
 else rows.push({n:x.n,p:x.p,k:x.k,b:x.b,s:x.s})});
 save();ov.classList.remove('on');render();alert('تزادو '+n+' منتجات للستوك. ما تنساش ثمن البيع.')}
 
-let pi=-1;
-function photo(i){pi=i;pf.click()}
-pf.onchange=()=>{const fl=pf.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const m=480,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);rows[pi].img=c.toDataURL('image/jpeg',.7);save();render();if(fromCat)openCat();else poster(pi)};im.src=URL.createObjectURL(fl);pf.value=''};
+let phi=-1;
+function photo(i){phi=i;pf.click()}
+pf.onchange=()=>{const fl=pf.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const m=480,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);rows[phi].img=c.toDataURL('image/jpeg',.7);save();render();if(fromCat)openCat();else poster(phi)};im.src=URL.createObjectURL(fl);pf.value=''};
 function poster(i){const r=rows[i];const pr=o.su=='pack'?'':'';mbox.innerHTML=`<div class="pos"><div class="nm">${r.n}</div><img src="${r.img}"><div class="pr">${r.s?f(r.s)+' DH':'—'}</div></div>
 <div class="bar"><button onclick="dlPoster(${i})">⬇ حمل الصورة بالثمن</button><button class="g" onclick="rows[${i}].img=null;save();render();ov2.classList.remove('on')">مسح الصورة</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div><div style="font-size:12px;color:#64748b">الثمن كيتاخد من خانة ثمن البيع (${o.su=='pack'?'للباكي':'للحبة'}).</div>`;ov2.classList.add('on')}
 function dlPoster(i){const r=rows[i],im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.fillStyle='#0009';x.fillRect(0,0,c.width,c.height*.12);x.fillStyle='#fff';x.font='bold '+c.height*.07+'px sans-serif';x.textAlign='center';x.fillText(r.n,c.width/2,c.height*.085);
@@ -261,13 +261,14 @@ const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new T
 const LK=document.getElementById('lock');let pinStage=0,pinTmp='',lastHide=0;
 const lockHead=()=>'<span class="lg">'+LOGO+'</span><b style="font-size:22px">Gold Mix</b>'+langBar();
 function showLock(){LK.classList.add('on');const has=localStorage.getItem('gm_pin');
-if(!has){LK.innerHTML=lockHead()+'<div>'+(pinStage?'عاود كتب نفس الكود':'اختار كود سري (4 أرقام) باش تحمي التطبيق')+'</div><input id="pi" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button onclick="setPin()">'+(pinStage?'تأكيد':'متابعة')+'</button>';return}
-LK.innerHTML=lockHead()+'<div>دخل الكود</div><input id="pi" type="password" inputmode="numeric" maxlength="4" autocomplete="off" oninput="if(this.value.length==4)tryPin()">'+(localStorage.getItem('gm_cred')?'<button onclick="bio()">👆 البصمة</button>':'')+'<button class="sec" onclick="forgotPin()">نسيت الكود؟</button>';setTimeout(()=>{const p=document.getElementById('pi');p&&p.focus()},100)}
-async function setPin(){const v=pi.value;if(!/^\d{4}$/.test(v)){alert('4 أرقام');return}
+if(!has){LK.innerHTML=lockHead()+'<div>'+(pinStage?'عاود كتب نفس الكود':'اختار كود سري (4 أرقام) باش تحمي التطبيق')+'</div><input id="pi" type="password" inputmode="numeric" maxlength="12" autocomplete="off" oninput="this.value=nd(this.value)" onkeydown="if(event.key==\'Enter\')setPin()"><button onclick="setPin()">'+(pinStage?'تأكيد':'متابعة')+'</button>';return}
+LK.innerHTML=lockHead()+'<div>دخل الكود</div><input id="pi" type="password" inputmode="numeric" maxlength="12" autocomplete="off" oninput="this.value=nd(this.value);if(this.value.length>=4)tryPin()" onkeydown="if(event.key==\'Enter\')tryPin(true)">'+(localStorage.getItem('gm_cred')?'<button onclick="bio()">👆 البصمة</button>':'')+'<button class="sec" onclick="forgotPin()">نسيت الكود؟</button>';setTimeout(()=>{const p=document.getElementById('pi');p&&p.focus()},100)}
+function nd(x){return String(x).replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'')}
+async function setPin(){const v=nd(pi.value);if(!/^\d{4,6}$/.test(v)){alert('4 أرقام');return}
 if(!pinStage){pinTmp=v;pinStage=1;showLock();return}
 if(v!==pinTmp){alert('ماشي نفس الكود، عاود');pinStage=0;showLock();return}
 localStorage.setItem('gm_pin',await sha(v));pinStage=0;pinTmp='';offerBio()}
-async function tryPin(){if(await sha(pi.value)===localStorage.getItem('gm_pin')){LK.classList.remove('on')}else{pi.value='';pi.style.borderColor='#dc2626'}}
+async function tryPin(f){const v=nd(pi.value);if(await sha(v)===localStorage.getItem('gm_pin')){LK.classList.remove('on')}else if(f||v.length>=6){pi.value='';pi.style.borderColor='#dc2626'}}
 function offerBio(){if(!window.PublicKeyCredential||localStorage.getItem('gm_cred')){LK.classList.remove('on');return}
 LK.innerHTML=lockHead()+'<div>بغيتي تدخل بالبصمة؟</div><button onclick="enBio()">👆 فعل البصمة</button><button class="sec" onclick="LK.classList.remove(\'on\')">لا، غير الكود</button>'}
 async function enBio(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Gold Mix'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'admin',displayName:'Gold Mix'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
