@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Gold Mix</title>
+<title>Gold Mix</title><link rel="manifest" href="manifest-69e5d0fa1ad58656cafccc29.json"><link rel="icon" href="logo.svg" type="image/svg+xml"><meta name="theme-color" content="#1c1917">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f3f5f9;color:#1b2430}
 header{background:#1c1917;border-bottom:3px solid #f5b81c;display:flex;align-items:center;gap:10px;color:#fff;padding:12px 14px;font-size:19px;font-weight:700}
@@ -17,7 +17,7 @@ td.n{text-align:center;font-weight:600;font-size:13px;padding:2px}
 td.name input{text-align:right;min-width:70px}
 .profit{color:#15803d}.loss{color:#b91c1c}
 tfoot td{background:#f1f5f9;font-weight:700;font-size:13px;text-align:center;padding:8px 2px}
-.opt{font-size:13px;color:#475569;padding:0 10px 8px}.opt label{margin-inline-end:12px}
+.opt{font-size:15px;color:#475569;padding:0 10px 8px}.opt label{margin-inline-end:12px}
 select{padding:4px;font-size:14px}
 
 .ov{position:fixed;inset:0;background:#0007;display:none;z-index:9;overflow:auto}.ov.on{display:block}
@@ -33,16 +33,34 @@ select{padding:4px;font-size:14px}
 .pos .nm{position:absolute;top:0;left:0;right:0;background:#0009;color:#fff;padding:6px;text-align:center;font-weight:700}
 .bon{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#fff}.bon h3{margin:0;color:#a16207;border-bottom:3px solid #a16207;padding-bottom:6px}
 .bon table{min-width:0;width:100%;font-size:14px}.bon td,.bon th{border:1px solid #cbd5e1;padding:5px;text-align:center}.bon .tot{background:#a16207;color:#fff;font-weight:800;padding:8px;margin-top:8px;border-radius:6px;display:flex;justify-content:space-between}
+
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.top input[type=search]{grid-column:1/-1}.top .p{grid-column:span 2}.top button{height:52px;padding:0 4px;font-size:16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}.top button.g{height:46px;font-size:15px}
+button.g{background:#e7e5e4;color:#1c1917}
+table{table-layout:auto}th{font-size:12px;padding:8px 4px;color:#44403c}td{vertical-align:middle}
+@media(max-width:760px){
+.wrap{padding:0 10px}table,tbody,tfoot{display:block;background:none}thead{display:none}
+tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;background:#fff;border:1px solid #e7e5e4;border-right:4px solid #f5b81c;border-radius:12px;padding:10px;margin-bottom:10px;position:relative}
+tbody td{border:0;padding:0;display:flex;flex-direction:column;gap:3px;text-align:center;align-self:stretch;justify-content:flex-end}
+tbody td::before{content:attr(data-l);font-size:13px;color:#57534e;font-weight:600}
+tbody td.name{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;padding-inline-end:44px}tbody td.name::before{content:none}
+tbody td.name input{flex:1;font-size:17px!important;font-weight:700;min-width:0}tbody td.name br{display:none}
+tbody td.dl{position:absolute;top:12px;inset-inline-end:10px;width:auto}tbody td.dl button{width:34px;height:34px;padding:0}tbody td.dl::before{content:none}
+tbody td.n{background:#fdf6e3;border-radius:8px;padding:6px 2px;font-size:15px}
+tbody td input{padding:10px 2px;font-size:18px!important;height:46px}tbody td.n{font-size:18px;font-weight:800;min-height:46px;justify-content:center}tbody tr{gap:12px 8px;padding:14px 12px}tbody td.name input{height:48px}tbody td.name{padding-inline-end:50px}
+tfoot tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1c1917;color:#f5b81c;border-radius:12px;padding:10px}
+tfoot td{border:0!important;background:none;display:flex;flex-direction:column;padding:0;font-size:20px}tfoot td::before{content:attr(data-l);font-size:13px;color:#d6d3d1;font-weight:400}
+tfoot td:first-child{grid-column:1/-1;font-size:16px;padding-bottom:4px}tfoot .profit{color:#4ade80}tfoot td:empty{display:none}
+}
 .lg svg{width:38px;height:38px;vertical-align:middle}</style></head><body>
 <header><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#1c1917" stroke="url(#gmg)" stroke-width="5"/><path d="M60 22l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z" fill="url(#gmg)" opacity=".25"/><text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="42" fill="url(#gmg)">GM</text><text x="60" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#f5b81c">GOLD MIX</text></svg></span> Gold Mix · الستوك</header>
-<div class="bar"><input type="search" id="q" placeholder="🔍 قلب على منتج"><button onclick="add()">+ منتج جديد</button><button onclick="cam.click()">📷 صوّر البون</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><button onclick="openOrd()">🧾 طلبية / فاتورة</button><button onclick="openIn()">📥 الطلبيات (أونلاين)</button><button class="g" onclick="expCat()">🌐 كتالوج</button><button class="g" onclick="openBons()">📚 البونات</button><button class="g" onclick="setKey()">⚙</button><button class="g" onclick="exp()">⬇ نسخة احتياطية</button></div>
+<div class="bar top"><input type="search" id="q" placeholder="🔍 قلب على منتج"><button class="p" onclick="add()">+ منتج جديد</button><button class="p" onclick="cam.click()">📷 صوّر البون</button><button class="p" onclick="openOrd()">🧾 طلبية / فاتورة</button><button class="p" onclick="openIn()">📥 الطلبيات</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><button class="g" onclick="expCat()">🌐 كتالوج</button><button class="g" onclick="openBons()">📚 البونات</button><button class="g" onclick="setKey()">⚙</button><button class="g" onclick="exp()">⬇ نسخة</button></div>
 <div class="opt">
 <label>ثمن الشراء ديال: <select id="bu"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label>
 <label>ثمن البيع ديال: <select id="su"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label></div>
 <div class="wrap"><table><thead><tr>
 <th>المنتج</th><th>عدد الباكيات</th><th>الحبات فكل باكي</th><th>مجموع الحبات</th><th>ثمن الشراء</th><th>ثمن البيع</th><th>مجموع الشراء</th><th>مجموع البيع</th><th>الربح</th><th></th></tr></thead>
 <tbody id="tb"></tbody>
-<tfoot><tr><td>المجموع</td><td id="tp"></td><td></td><td id="tpc"></td><td></td><td></td><td id="tb2"></td><td id="ts"></td><td id="tg"></td><td></td></tr></tfoot></table></div>
+<tfoot><tr><td>المجموع</td><td id="tp" data-l="الباكيات"></td><td></td><td id="tpc" data-l="الحبات"></td><td></td><td></td><td id="tb2" data-l="الشراء"></td><td id="ts" data-l="البيع"></td><td id="tg" data-l="الربح"></td><td></td></tr></tfoot></table></div>
 <div class="ov" id="ov"><div class="box"><b>راجع السلعة قبل ما تدخل للستوك</b><div id="rv"></div>
 <div class="bar"><button onclick="okImp()">✅ دخل للستوك</button><button class="g" onclick="ov.classList.remove('on')">إلغاء</button></div></div></div>
 <div class="ov" id="ov2"><div class="box" id="mbox"></div></div><input type="file" id="pf" accept="image/*" capture="environment" hidden>
@@ -59,14 +77,14 @@ function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setIte
 function render(){const t=q.value.toLowerCase();let tgx=0,tp=0,tpc=0,tb=0,ts=0;
 tbEl.innerHTML=rows.map((r,i)=>{if(t&&!r.n.toLowerCase().includes(t))return'';const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tgx+=c.g;
 return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button></td>
-<td><input type="number" inputmode="decimal" value="${r.p}" oninput="ed(${i},'p',this.value)"></td>
-<td><input type="number" inputmode="decimal" value="${r.k}" oninput="ed(${i},'k',this.value)"></td>
-<td class="n" id="c${i}">${f(c.pc)}</td>
-<td><input type="number" inputmode="decimal" value="${r.b}" oninput="ed(${i},'b',this.value)"></td>
-<td><input type="number" inputmode="decimal" value="${r.s}" oninput="ed(${i},'s',this.value)"></td>
-<td class="n" id="b${i}">${f(c.buy)}</td><td class="n" id="s${i}">${f(c.sell)}</td>
-<td class="n ${c.g>=0||!c.hb?'profit':'loss'}" id="g${i}">${c.hb?f(c.g):'-'}</td>
-<td><button class="x" onclick="del(${i})">✕</button></td></tr>`}).join('');
+<td data-l="عدد الباكيات"><input type="number" inputmode="decimal" value="${r.p}" oninput="ed(${i},'p',this.value)"></td>
+<td data-l="حبات/باكي"><input type="number" inputmode="decimal" value="${r.k}" oninput="ed(${i},'k',this.value)"></td>
+<td class="n" data-l="مجموع الحبات" id="c${i}">${f(c.pc)}</td>
+<td data-l="ثمن الشراء"><input type="number" inputmode="decimal" value="${r.b}" oninput="ed(${i},'b',this.value)"></td>
+<td data-l="ثمن البيع"><input type="number" inputmode="decimal" value="${r.s}" oninput="ed(${i},'s',this.value)"></td>
+<td class="n" data-l="مجموع الشراء" id="b${i}">${f(c.buy)}</td><td class="n" data-l="مجموع البيع" id="s${i}">${f(c.sell)}</td>
+<td class="n ${c.g>=0||!c.hb?'profit':'loss'}" data-l="الربح" id="g${i}">${c.hb?f(c.g):'-'}</td>
+<td class="dl"><button class="x" onclick="del(${i})">✕</button></td></tr>`}).join('');
 tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tgx);tg_.className=tgx>=0?'profit':'loss'}
 const tbEl=document.getElementById('tb'),tp_=document.getElementById('tp'),tpc_=document.getElementById('tpc'),tb_=document.getElementById('tb2'),ts_=document.getElementById('ts'),tg_=document.getElementById('tg');
 function ed(i,k,v){rows[i][k]=k=='n'?v:v;save();const c=calc(rows[i]);
@@ -131,11 +149,38 @@ ${od.lines.map((l,i)=>`<tr><td>${l.n}</td><td><input type="number" style="width:
 <td><select onchange="chU(${i},this.value)"><option value="pack" ${l.u=='pack'?'selected':''}>باكي</option><option value="piece" ${l.u=='piece'?'selected':''}>حبة</option></select></td>
 <td>${f(l.pu)}</td><td>${f(l.q*l.pu)}</td><td><button class="x" onclick="od.lines.splice(${i},1);drawOrd()">✕</button></td></tr>`).join('')}</table>
 <div class="tot"><span>Net à payer</span><span>${f(tot)} DH</span></div></div>
-<div class="bar"><button onclick="saveOrd()">💾 حفظ البون (باش نكملو من بعد)</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
+<div class="bar"><button onclick="saveOrd()">💾 حفظ البون (باش نكملو من بعد)</button><button onclick="printBon(od,'80')">🖨 تيكي 80mm</button><button onclick="printBon(od,'a4')">🖨 A4</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
 document.getElementById('sel').onchange=e=>{if(e.target.value==='')return;const r=rows[+e.target.value];const perPiece=unitPrice(r);od.lines.push({n:r.n,q:1,u:'pack',k:+r.k||1,pp:perPiece,pu:perPiece*(+r.k||1),ri:+e.target.value});drawOrd()}}
 function chU(i,u){const l=od.lines[i];l.u=u;l.pu=u=='pack'?l.pp*l.k:l.pp;drawOrd()}
 function saveOrd(){if(!od.lines.length){alert('زيد منتج');return}od.no='B'+String(bons.length+1).padStart(3,'0');od.d=Date.now();bons.push(od);sb();ov2.classList.remove('on');alert('تسجل البون '+od.no+'. المخزون ما تبدلش.')}
-function openBons(){mbox.innerHTML='<b>البونات</b>'+(bons.slice().reverse().map(b=>`<div class="it">${b.no} · ${b.cl||'—'} · ${f(b.lines.reduce((a,l)=>a+l.q*l.pu,0))} DH · ${new Date(b.d).toLocaleDateString('fr-FR')}</div>`).join('')||'<p>ما كاين حتى بون</p>')+'<div class="bar"><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';ov2.classList.add('on')}
+function openBons(){mbox.innerHTML='<b>البونات</b>'+(bons.slice().reverse().map((b,j)=>{const i=bons.length-1-j;return `<div class="it">${b.no} · ${b.cl||'—'} · ${f(b.lines.reduce((a,l)=>a+l.q*l.pu,0))} DH · ${new Date(b.d).toLocaleDateString('fr-FR')}<div class="bar"><button onclick="printBonI(${i},'80')">🖨 80mm</button><button onclick="printBonI(${i},'a4')">🖨 A4</button></div></div>`}).join('')||'<p>ما كاين حتى بون</p>')+'<div class="bar"><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';ov2.classList.add('on')}
+
+
+// printing (Gold Mix logo, ticket 80mm + A4)
+const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><defs><linearGradient id=\"gmg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fde68a\"/><stop offset=\".5\" stop-color=\"#f5b81c\"/><stop offset=\"1\" stop-color=\"#b45309\"/></linearGradient></defs><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1c1917\" stroke=\"url(#gmg)\" stroke-width=\"5\"/><path d=\"M60 22l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z\" fill=\"url(#gmg)\" opacity=\".25\"/><text x=\"60\" y=\"73\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-weight=\"700\" font-size=\"42\" fill=\"url(#gmg)\">GM</text><text x=\"60\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"11\" letter-spacing=\"3\" fill=\"#f5b81c\">GOLD MIX</text></svg>";
+const money=n=>(Math.round((+n||0)*100)/100).toString().replace('.',',');
+function printBon(b,size){
+ const t=b.lines.reduce((a,l)=>a+l.q*l.pu,0),d=new Date(b.d||Date.now()),ds=d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const un=u=>u=='pack'?'باكي':'حبة';
+ let h;
+ if(size=='80'){
+  h='<style>@page{size:80mm auto;margin:0}*{box-sizing:border-box}body{width:72mm;margin:0 auto;padding:3mm 0;font-family:Arial,sans-serif;font-size:14px;color:#000;direction:rtl}.c{text-align:center}.lg svg{width:30mm;height:30mm}.n{font-size:20px;font-weight:800;letter-spacing:2px}hr{border:0;border-top:1px dashed #000;margin:6px 0}.l{margin:5px 0}.l b{display:block;font-size:15px}.r{display:flex;justify-content:space-between;direction:ltr;font-size:14px}.t{display:flex;justify-content:space-between;direction:ltr;font-size:21px;font-weight:800}</style>'+
+  '<div class="c"><div class="lg">'+LOGO+'</div><div class="n">GOLD MIX</div><div>'+(b.no||'')+' · '+ds+'</div>'+(b.cl?'<div style="font-size:16px;font-weight:700">'+esc(b.cl)+'</div>':'')+'</div><hr>'+
+  b.lines.map(l=>'<div class="l"><b>'+esc(l.n)+'</b><div class="r"><span>'+l.q+' '+un(l.u)+' x '+money(l.pu)+'</span><span><b style="display:inline">'+money(l.q*l.pu)+'</b></span></div></div>').join('')+
+  '<hr><div class="t"><span>TOTAL</span><span>'+money(t)+' DH</span></div><hr><div class="c">Merci / شكرا</div>';
+ }else{
+  h='<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#1c1917}.pg{min-height:272mm;display:flex;flex-direction:column}.hd{display:flex;align-items:center;gap:14px;background:#1c1917;border-bottom:4px solid #f5b81c;color:#fff;padding:12px 16px;border-radius:6px}.hd svg{width:26mm;height:26mm}.hd .n{font-size:30px;font-weight:800;letter-spacing:3px;color:#f5b81c}.mt{display:flex;justify-content:space-between;margin:14px 0;font-size:16px}table{width:100%;border-collapse:collapse;font-size:15px}th{background:#a16207;color:#fff;padding:8px;border:1px solid #a16207}td{padding:7px;border:1px solid #cbd5e1;text-align:center}tr:nth-child(even) td{background:#fdf6e3}.tt{margin-top:14px;margin-left:auto;width:70mm;background:#1c1917;color:#f5b81c;font-size:20px;font-weight:800;padding:10px 14px;border-radius:6px;display:flex;justify-content:space-between}.ft{margin-top:auto;text-align:center;border-top:3px solid #f5b81c;padding-top:8px;font-size:13px;color:#57534e}</style>'+
+  '<div class="pg"><div class="hd"><div>'+LOGO+'</div><div><div class="n">GOLD MIX</div><div>BON DE COMMANDE '+(b.no||'')+'</div></div></div>'+
+  '<div class="mt"><span>Client : <b>'+esc(b.cl||'—')+'</b></span><span>Date : <b>'+ds+'</b></span></div>'+
+  '<table><tr><th>Produit</th><th>Qté</th><th>Unité</th><th>Prix</th><th>Total</th></tr>'+
+  b.lines.map(l=>'<tr><td style="text-align:right">'+esc(l.n)+'</td><td>'+l.q+'</td><td>'+un(l.u)+'</td><td>'+money(l.pu)+'</td><td>'+money(l.q*l.pu)+'</td></tr>').join('')+'</table>'+
+  '<div class="tt"><span>Net à payer</span><span>'+money(t)+' DH</span></div><div class="ft">Gold Mix · Merci pour votre confiance</div></div>';
+ }
+ let fr=document.getElementById('pfr');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='pfr';fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(fr);
+ const dc=fr.contentWindow.document;dc.open();dc.write('<!doctype html><html><head><meta charset="utf-8"><title>Gold Mix</title></head><body>'+h+'</body></html>');dc.close();
+ setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print()},300)}
+function printBonI(i,s){printBon(bons[i],s)}
 
 // catalog export + incoming orders
 function expCat(){const items=rows.filter(r=>r.n&&+r.s>0).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}});
