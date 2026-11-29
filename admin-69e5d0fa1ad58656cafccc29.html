@@ -54,7 +54,7 @@ tfoot td:first-child{grid-column:1/-1;font-size:16px;padding-bottom:4px}tfoot .p
 .hint{background:#fdf6e3;border-radius:8px;padding:8px;font-size:14px;margin:8px 0;line-height:1.6}
 .cc{display:flex;align-items:center;gap:10px;border:1px solid #e7e5e4;border-right:4px solid #f5b81c;border-radius:12px;padding:8px;margin:8px 0}.cc.off{opacity:.55;border-right-color:#d6d3d1}
 .ck input{width:28px;height:28px}.ci img,.np{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f5f5f4;display:flex;align-items:center;justify-content:center;font-size:28px}
-.cn{flex:1;min-width:0}.sm2{font-size:13px;color:#57534e;margin:2px 0 6px}.cb2{background:#e7e5e4;color:#1c1917;font-size:14px;padding:8px;width:auto}
+.ce{width:100%;font-size:17px;font-weight:800;padding:6px;border:1px solid #cbd5e1;border-radius:8px}.cr{display:flex;gap:6px;margin:4px 0}.cr label{flex:1;font-size:12px;color:#57534e}.cr input{width:100%;padding:6px;font-size:16px;border:1px solid #cbd5e1;border-radius:8px}.cn{flex:1;min-width:0}.sm2{font-size:13px;color:#57534e;margin:2px 0 6px}.cb2{background:#e7e5e4;color:#1c1917;font-size:14px;padding:8px;width:auto}
 #lock{position:fixed;inset:0;background:#1c1917;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px;padding:20px;text-align:center}#lock.on{display:flex}#lock svg{width:90px;height:90px}
 #lock input{font-size:30px;letter-spacing:12px;text-align:center;width:220px;padding:12px;border-radius:12px;border:2px solid #f5b81c;background:#292524;color:#fff}#lock button{width:220px;font-size:18px}#lock .lsw{margin:4px auto;justify-content:center;display:flex}#lock .lsw button{width:auto;min-width:64px;padding:9px 18px;font-size:16px}#lock .sec{background:none;color:#d6d3d1;font-size:14px;text-decoration:underline}
 .lg{flex:none}.lsw{display:inline-flex;gap:4px;margin-inline-start:auto}.lsw button{width:auto;padding:5px 9px;font-size:13px;background:#44403c;color:#e7e5e4;border-radius:8px;font-weight:700}.lsw button.on{background:#f5b81c;color:#1c1917}
@@ -234,20 +234,24 @@ function printBonI(i,s){printBon(bons[i],s)}
 // catalog screen
 let fromCat=false,pendPub=false;
 function openCat(){fromCat=true;ov2.classList.add('on');const vis=rows.filter(r=>r.n&&+r.s>0&&!r.hide).length;
-mbox.innerHTML=`<b style="font-size:19px">🌐 الكتالوج ديال الكليان</b><div class="hint">1) حط ✓ على المنتجات اللي بغيتي يبانو للكليان. 2) زيد تصويرة لكل منتج. 3) كليكي "نشر الكتالوج" وكيبان للكليان فالحين.</div>`+
+mbox.innerHTML=(localStorage.getItem('gm_pubsig'+SX)===pubSig()?'':'<div style="background:#fef3c7;border:2px solid #f59e0b;color:#78350f;border-radius:10px;padding:8px;margin:6px 0;font-weight:700">⚠ فيه تبديلات ما تنشراوش للكليان. كليكي "نشر الكتالوج".</div>')+`<b style="font-size:19px">الكتالوج ديال الكليان</b><div class="hint">1) حط ✓ على المنتجات اللي بغيتي يبانو للكليان. 2) زيد تصويرة لكل منتج. 3) كليكي "نشر الكتالوج" وكيبان للكليان فالحين.</div>`+
 rows.map((r,i)=>{if(!r.n)return'';const ok=+r.s>0;const k=+r.k||1,pc=o.su=='pack'?r.s/k:+r.s;
 return `<div class="cc ${r.hide||!ok?'off':''}"><label class="ck"><input type="checkbox" ${!r.hide&&ok?'checked':''} ${ok?'':'disabled'} onchange="rows[${i}].hide=!this.checked;save();openCat()"></label>
 <div class="ci">${r.img?`<img src="${r.img}">`:'<div class="np">📦</div>'}</div>
-<div class="cn"><b>${r.n}</b><div class="sm2">${ok?f(Math.round(pc*100)/100)+' DH للحبة · '+f(Math.round(pc*k*100)/100)+' DH للباكي':'⚠ حط ثمن البيع فالجدول'}</div>
-<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">مسح التصويرة</button>`:''}</div></div>`}).join('')+
+<div class="cn"><input class="ce" value="${r.n.replace(/"/g,'&quot;')}" onchange="cEd(${i},'n',this.value)"><div class="cr"><label>ثمن البيع (${o.su=='pack'?'الباكي':'الحبة'})<input type="number" inputmode="decimal" value="${r.s}" onchange="cEd(${i},'s',this.value)"></label><label>حبات/باكي<input type="number" inputmode="numeric" value="${r.k}" onchange="cEd(${i},'k',this.value)"></label></div><div class="sm2">${ok?f(Math.round(pc*100)/100)+' DH للحبة · '+f(Math.round(pc*k*100)/100)+' DH للباكي':'⚠ حط ثمن البيع'}</div>
+<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">مسح التصويرة</button>`:''} <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="cDel(${i})">مسح المنتج</button></div></div>`}).join('')+`<div class="bar"><button class="g" onclick="cNew()">+ منتج جديد فالكتالوج</button></div>`+
 `<div class="bar" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button onclick="pubCat()">نشر الكتالوج (${vis} منتج)</button><button class="g" onclick="fromCat=false;ov2.classList.remove('on')">سد</button></div>`}
+function cEd(i,k,v){if(k=='n'){v=(v||'').trim();if(!v){openCat();return}rows[i].n=v}else rows[i][k]=v;save();openCat()}
+function cDel(i){if(!confirm('مسح "'+rows[i].n+'" نهائيا (من الستوك والكتالوج)؟\nمن بعد كليكي نشر الكتالوج.'))return;rows.splice(i,1);save();openCat()}
+function cNew(){rows.push({n:'منتج جديد',p:'',k:12,b:'',s:''});save();openCat();const e=document.querySelectorAll('.ce');if(e.length){const l=e[e.length-1];l.scrollIntoView();l.select()}}
+function pubSig(){return JSON.stringify(catItems().map(x=>[x.n,x.k,x.piece,x.pack,(x.img||'').length]))}
 function catItems(){return rows.filter(r=>r.n&&+r.s>0&&!r.hide).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}})}
 async function pubCat(){const it=catItems();if(!it.length){alert('ما كاين حتى منتج بثمن البيع');return}
 if(!confirm('نشر الكتالوج؟ الكليان غيشوفو '+it.length+' منتج دابا.'))return;
 if(!sess){pendPub=true;loginForm();return}
 mbox.innerHTML='<b>⏳ كننشر...</b>';
 try{const r=await api('catalog?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:SHOP=='db'?2:1,data:{shop:BRN,phone:'212664874406',items:it},updated_at:new Date().toISOString()})});
-if(!r.ok)throw new Error(r.status);mbox.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:50px"><svg width="48" height="48" viewBox="0 0 64 64" style="display:block;margin:0 auto 8px"><circle cx="32" cy="32" r="29" fill="none" stroke="#f5b81c" stroke-width="5"/><path d="M19 33l10 10 17-21" fill="none" stroke="#f5b81c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>تنشر الكتالوج!</b><p>'+it.length+' منتج كيبانو دابا للكليان.</p></div><div class="bar"><button onclick="openCat()">رجع للكتالوج</button><button class="g" onclick="fromCat=false;ov2.classList.remove(\'on\')">سد</button></div>'}
+if(!r.ok)throw new Error(r.status);localStorage.setItem('gm_pubsig'+SX,pubSig());mbox.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:50px"><svg width="48" height="48" viewBox="0 0 64 64" style="display:block;margin:0 auto 8px"><circle cx="32" cy="32" r="29" fill="none" stroke="#f5b81c" stroke-width="5"/><path d="M19 33l10 10 17-21" fill="none" stroke="#f5b81c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>تنشر الكتالوج!</b><p>'+it.length+' منتج كيبانو دابا للكليان.</p></div><div class="bar"><button onclick="openCat()">رجع للكتالوج</button><button class="g" onclick="fromCat=false;ov2.classList.remove(\'on\')">سد</button></div>'}
 catch(e){mbox.innerHTML='<b>ما تنشراش ('+e.message+')</b><div class="bar"><button onclick="pubCat()">عاود</button><button class="g" onclick="openCat()">رجع</button></div>'}}
 function loginForm(){mbox.innerHTML='<b>دخول (مرة وحدة فقط)</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الدخول" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
 
@@ -346,7 +350,7 @@ function switchShop(x){if(x===SHOP)return;try{localStorage.setItem('gm_shop',x)}
 </script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-10';
+const GMV='2026-11-29-11';
 (function(){let busy=false;
 async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
 if(typeof gmBusy=='function'&&gmBusy())return;
