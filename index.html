@@ -9,14 +9,26 @@ header{background:#1c1917;border-bottom:3px solid #f5b81c;display:flex;align-ite
 .fix{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 8px #0003}
 button{background:#a16207;color:#fff;border:0;border-radius:10px;padding:12px;font-size:17px;width:100%}
 .ov{position:fixed;inset:0;background:#0007;display:none;overflow:auto}.ov.on{display:block}.box{background:#fff;margin:12px;border-radius:12px;padding:12px}
-.box input{width:100%;padding:10px;margin:6px 0;font-size:16px;border:1px solid #cbd5e1;border-radius:8px}.lg{flex:none}.lsw{display:inline-flex;gap:4px;margin-inline-start:auto}.lsw button{width:auto;padding:5px 9px;font-size:13px;background:#44403c;color:#e7e5e4;border-radius:8px;font-weight:700}.lsw button.on{background:#f5b81c;color:#1c1917}.lg svg{width:42px;height:42px;vertical-align:middle}</style></head><body>
+.box input{width:100%;padding:10px;margin:6px 0;font-size:16px;border:1px solid #cbd5e1;border-radius:8px}.lg{flex:none}.lsw{display:inline-flex;gap:4px;margin-inline-start:auto}.lsw button{width:auto;padding:5px 9px;font-size:13px;background:#44403c;color:#e7e5e4;border-radius:8px;font-weight:700}.lsw button.on{background:#f5b81c;color:#1c1917}.lg svg{width:42px;height:42px;vertical-align:middle}body{background:#1c1917;color:#f5f5f4;background-image:radial-gradient(circle at 50% -10%,#3a2c12 0,#1c1917 55%);background-attachment:fixed}
+header{background:#12100f;border-bottom:3px solid #f5b81c}
+.c{background:#292524;border:1px solid #f5b81c55;box-shadow:0 2px 10px #0008}
+.c img,.ph{background:#3a3532;color:#f5b81c}
+.c .b{padding:10px}.c .b b{color:#fff;font-size:16px}
+.pr{color:#f5b81c}.sm{color:#a8a29e}
+.c input,.c select{background:#1c1917;color:#fff;border:1px solid #f5b81c88}
+.fix{background:#12100f;border-top:2px solid #f5b81c;box-shadow:0 -4px 14px #000a}
+button{background:linear-gradient(135deg,#fde68a,#f5b81c 55%,#d4900a);color:#1c1917;font-weight:800}
+.ov{background:#000b}.box{background:#292524;border:1px solid #f5b81c;color:#f5f5f4}
+.box input{background:#1c1917;color:#fff;border:1px solid #f5b81c88}
+.lsw button{background:#3a3532;color:#e7e5e4}.lsw button.on{background:#f5b81c;color:#1c1917}
+.cx{background:#3a3532!important;color:#f5f5f4!important}</style></head><body>
 <header id="h"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5b81c"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#1c1917" stroke="url(#gmg)" stroke-width="5"/><path d="M60 22l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z" fill="url(#gmg)" opacity=".25"/><text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="42" fill="url(#gmg)">GM</text><text x="60" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#f5b81c">GOLD MIX</text></svg></span> <span id="ht">Gold Mix</span></header><div class="g" id="g"></div>
 <div class="fix"><button onclick="co()">🛒 صيفط الطلبية (<span id="n">0</span>)</button></div>
-<div class="ov" id="ov"><div class="box"><b>معلومات الطلبية</b><input id="nm" placeholder="سميتك"><input id="ph" type="tel" placeholder="رقم الهاتف"><div id="sum" style="font-size:14px;margin:6px 0"></div><button onclick="send()">📲 صيفط الطلبية</button><button style="background:#e2e8f0;color:#1b2430;margin-top:6px" onclick="ov.classList.remove('on')">رجوع</button></div></div>
+<div class="ov" id="ov"><div class="box"><b>معلومات الطلبية</b><input id="nm" placeholder="سميتك"><input id="ph" type="tel" placeholder="رقم الهاتف"><div id="sum" style="font-size:14px;margin:6px 0"></div><button onclick="send()">📲 صيفط الطلبية</button><button class="cx" style="margin-top:6px" onclick="ov.classList.remove('on')">رجوع</button></div></div>
 <script>
 const C=window.CATALOG||{shop:'',phone:'212664874406',items:[]};
 const q={};
-function drawCat(){document.getElementById('g').innerHTML=!C.items.length?'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#57534e">الكتالوج كيتحضر، رجع قريب 🙏</p>':C.items.map((it,i)=>`<div class="c">${it.img?`<img src="${it.img}">`:'<div class="ph">📦</div>'}<div class="b"><b>${it.n}</b>
+function drawCat(){document.getElementById('g').innerHTML=!C.items.length?'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#d6d3d1">الكتالوج كيتحضر، رجع قريب 🙏</p>':C.items.map((it,i)=>`<div class="c">${it.img?`<img src="${it.img}">`:'<div class="ph">📦</div>'}<div class="b"><b>${it.n}</b>
 <div class="pr" id="p${i}">${it.pack} DH</div><div class="sm">${it.k} حبة فالباكي · ${it.piece} DH للحبة</div>
 <div style="margin-top:6px"><input type="number" min="0" inputmode="numeric" placeholder="0" oninput="q[${i}].q=+this.value;cnt()"> <select onchange="q[${i}].u=this.value;document.getElementById('p${i}').textContent=(this.value=='pack'?${it.pack}:${it.piece})+' DH'"><option value="pack">باكي</option><option value="piece">حبة</option></select></div></div></div>`).join('');
 C.items.forEach((_,i)=>q[i]={q:0,u:'pack'});
