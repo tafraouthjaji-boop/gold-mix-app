@@ -16,10 +16,13 @@ button{background:#a16207;color:#fff;border:0;border-radius:10px;padding:12px;fo
 <script>
 const C=window.CATALOG||{shop:'',phone:'212664874406',items:[]};
 const q={};
-document.getElementById('g').innerHTML=C.items.map((it,i)=>`<div class="c">${it.img?`<img src="${it.img}">`:'<div class="ph">📦</div>'}<div class="b"><b>${it.n}</b>
+function drawCat(){document.getElementById('g').innerHTML=!C.items.length?'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#57534e">الكتالوج كيتحضر، رجع قريب 🙏</p>':C.items.map((it,i)=>`<div class="c">${it.img?`<img src="${it.img}">`:'<div class="ph">📦</div>'}<div class="b"><b>${it.n}</b>
 <div class="pr" id="p${i}">${it.pack} DH</div><div class="sm">${it.k} حبة فالباكي · ${it.piece} DH للحبة</div>
 <div style="margin-top:6px"><input type="number" min="0" inputmode="numeric" placeholder="0" oninput="q[${i}].q=+this.value;cnt()"> <select onchange="q[${i}].u=this.value;document.getElementById('p${i}').textContent=(this.value=='pack'?${it.pack}:${it.piece})+' DH'"><option value="pack">باكي</option><option value="piece">حبة</option></select></div></div></div>`).join('');
 C.items.forEach((_,i)=>q[i]={q:0,u:'pack'});
+cnt()}
+drawCat();
+fetch('https://idzjboaqluomvbzghfdb.supabase.co/rest/v1/catalog?id=eq.1&select=data',{headers:{apikey:'sb_publishable_ieRhv3taGw5OfXSuBkxcUA_O9EniqEY'}}).then(r=>r.json()).then(j=>{if(j[0]&&j[0].data&&j[0].data.items&&j[0].data.items.length){C.items=j[0].data.items;if(j[0].data.phone)C.phone=j[0].data.phone;drawCat()}}).catch(()=>{});
 function lines(){return C.items.map((it,i)=>({it,x:q[i]})).filter(a=>a.x.q>0)}
 function cnt(){document.getElementById('n').textContent=lines().length}
 function co(){const L=lines();if(!L.length){alert('اختار منتج وعدد');return}
