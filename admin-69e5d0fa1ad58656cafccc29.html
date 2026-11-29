@@ -69,7 +69,7 @@ tfoot td:first-child{grid-column:1/-1;font-size:16px;padding-bottom:4px}tfoot .p
 <tbody id="tb"></tbody>
 <tfoot><tr><td>المجموع</td><td id="tp" data-l="الباكيات"></td><td></td><td id="tpc" data-l="الحبات"></td><td></td><td></td><td id="tb2" data-l="الشراء"></td><td id="ts" data-l="البيع"></td><td id="tg" data-l="الربح"></td><td></td></tr></tfoot></table></div>
 <div class="ov" id="ov"><div class="box"><b>راجع السلعة قبل ما تدخل للستوك</b><div id="rv"></div>
-<div class="bar"><button onclick="okImp()">✅ دخل للستوك</button><button class="g" onclick="ov.classList.remove('on')">إلغاء</button></div></div></div>
+<div class="bar"><button onclick="okImp()"><svg width="48" height="48" viewBox="0 0 64 64" style="display:block;margin:0 auto 8px"><circle cx="32" cy="32" r="29" fill="none" stroke="#f5b81c" stroke-width="5"/><path d="M19 33l10 10 17-21" fill="none" stroke="#f5b81c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg> دخل للستوك</button><button class="g" onclick="ov.classList.remove('on')">إلغاء</button></div></div></div>
 <div class="ov" id="ov2"><div class="box" id="mbox"></div></div><input type="file" id="pf" accept="image/*" capture="environment" hidden><input type="file" id="pf2" accept="image/*" hidden>
 <script>
 const K='stock_rows_v1',O='stock_opts_v1';
@@ -83,7 +83,7 @@ const sell=o.su=='pack'?(+r.p||0)*(+r.s||0):pc*(+r.s||0);const hb=(+r.b||0)>0;re
 function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(O,JSON.stringify(o));typeof touch=='function'&&touch()}
 function render(){const t=q.value.toLowerCase();let tgx=0,tp=0,tpc=0,tb=0,ts=0;
 tbEl.innerHTML=rows.map((r,i)=>{if(t&&!r.n.toLowerCase().includes(t))return'';const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tgx+=c.g;
-return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button><button class="cb" onclick="gal(${i})">🖼</button>${r.img?`<button class="cb" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">🗑</button>`:''}</td>
+return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput="ed(${i},'n',this.value)"><br>${r.img?`<img class="th" src="${r.img}" onclick="poster(${i})">`:''}<button class="cb" onclick="photo(${i})">📷${r.img?'':' صورة'}</button><button class="cb" onclick="gal(${i})">گاليري</button>${r.img?`<button class="cb" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">مسح</button>`:''}</td>
 <td data-l="عدد الباكيات"><input type="number" inputmode="decimal" value="${r.p}" oninput="ed(${i},'p',this.value)"></td>
 <td data-l="حبات/باكي"><input type="number" inputmode="decimal" value="${r.k}" oninput="ed(${i},'k',this.value)"></td>
 <td class="n" data-l="مجموع الحبات" id="c${i}">${f(c.pc)}</td>
@@ -161,11 +161,11 @@ ${od.lines.map((l,i)=>`<tr><td>${l.n}</td><td><input type="number" style="width:
 <td><select onchange="chU(${i},this.value)"><option value="pack" ${l.u=='pack'?'selected':''}>باكي</option><option value="piece" ${l.u=='piece'?'selected':''}>حبة</option></select></td>
 <td>${f(l.pu)}</td><td>${f(l.q*l.pu)}</td><td><button class="x" onclick="od.lines.splice(${i},1);drawOrd()">✕</button></td></tr>`).join('')}</table>
 <div class="tot"><span>'+PL.nt+'</span><span>${f(tot)} DH</span></div></div>
-<div class="bar"><button onclick="saveOrd()">💾 حفظ البون (باش نكملو من بعد)</button><button onclick="printBon(od,'80')">🖨 تيكي 80mm</button><button onclick="printBon(od,'a4')">🖨 A4</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
+<div class="bar"><button onclick="saveOrd()">حفظ البون (باش نكملو من بعد)</button><button onclick="printBon(od,'80')">تيكي 80mm</button><button onclick="printBon(od,'a4')">A4</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
 document.getElementById('sel').onchange=e=>{if(e.target.value==='')return;const r=rows[+e.target.value];const perPiece=unitPrice(r);od.lines.push({n:r.n,q:1,u:'pack',k:+r.k||1,pp:perPiece,pu:perPiece*(+r.k||1),ri:+e.target.value});drawOrd()}}
 function chU(i,u){const l=od.lines[i];l.u=u;l.pu=u=='pack'?l.pp*l.k:l.pp;drawOrd()}
 function saveOrd(){if(!od.lines.length){alert('زيد منتج');return}od.no='B'+String(bons.length+1).padStart(3,'0');od.d=Date.now();bons.push(od);sb();ov2.classList.remove('on');alert('تسجل البون '+od.no+'. المخزون ما تبدلش.')}
-function openBons(){mbox.innerHTML='<b>البونات</b>'+(bons.slice().reverse().map((b,j)=>{const i=bons.length-1-j;return `<div class="it">${b.no} · ${b.cl||'—'} · ${f(b.lines.reduce((a,l)=>a+l.q*l.pu,0))} DH · ${new Date(b.d).toLocaleDateString('fr-FR')}<div class="bar"><button onclick="printBonI(${i},'80')">🖨 80mm</button><button onclick="printBonI(${i},'a4')">🖨 A4</button></div></div>`}).join('')||'<p>ما كاين حتى بون</p>')+'<div class="bar"><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';ov2.classList.add('on')}
+function openBons(){mbox.innerHTML='<b>البونات</b>'+(bons.slice().reverse().map((b,j)=>{const i=bons.length-1-j;return `<div class="it">${b.no} · ${b.cl||'—'} · ${f(b.lines.reduce((a,l)=>a+l.q*l.pu,0))} DH · ${new Date(b.d).toLocaleDateString('fr-FR')}<div class="bar"><button onclick="printBonI(${i},'80')">80mm</button><button onclick="printBonI(${i},'a4')">A4</button></div></div>`}).join('')||'<p>ما كاين حتى بون</p>')+'<div class="bar"><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';ov2.classList.add('on')}
 
 
 // printing (Gold Mix logo, ticket 80mm + A4)
@@ -198,22 +198,22 @@ function printBonI(i,s){printBon(bons[i],s)}
 // catalog screen
 let fromCat=false,pendPub=false;
 function openCat(){fromCat=true;ov2.classList.add('on');const vis=rows.filter(r=>r.n&&+r.s>0&&!r.hide).length;
-mbox.innerHTML=`<b style="font-size:19px">🌐 الكتالوج ديال الكليان</b><div class="hint">1) حط ✓ على المنتجات اللي بغيتي يبانو للكليان. 2) زيد تصويرة لكل منتج. 3) كليكي "🚀 نشر الكتالوج" وكيبان للكليان فالحين.</div>`+
+mbox.innerHTML=`<b style="font-size:19px">🌐 الكتالوج ديال الكليان</b><div class="hint">1) حط ✓ على المنتجات اللي بغيتي يبانو للكليان. 2) زيد تصويرة لكل منتج. 3) كليكي "نشر الكتالوج" وكيبان للكليان فالحين.</div>`+
 rows.map((r,i)=>{if(!r.n)return'';const ok=+r.s>0;const k=+r.k||1,pc=o.su=='pack'?r.s/k:+r.s;
 return `<div class="cc ${r.hide||!ok?'off':''}"><label class="ck"><input type="checkbox" ${!r.hide&&ok?'checked':''} ${ok?'':'disabled'} onchange="rows[${i}].hide=!this.checked;save();openCat()"></label>
 <div class="ci">${r.img?`<img src="${r.img}">`:'<div class="np">📦</div>'}</div>
 <div class="cn"><b>${r.n}</b><div class="sm2">${ok?f(Math.round(pc*100)/100)+' DH للحبة · '+f(Math.round(pc*k*100)/100)+' DH للباكي':'⚠ حط ثمن البيع فالجدول'}</div>
-<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">🖼 من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">🗑 مسح التصويرة</button>`:''}</div></div>`}).join('')+
-`<div class="bar" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button onclick="pubCat()">🚀 نشر الكتالوج (${vis} منتج)</button><button class="g" onclick="fromCat=false;ov2.classList.remove('on')">سد</button></div>`}
+<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">مسح التصويرة</button>`:''}</div></div>`}).join('')+
+`<div class="bar" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button onclick="pubCat()">نشر الكتالوج (${vis} منتج)</button><button class="g" onclick="fromCat=false;ov2.classList.remove('on')">سد</button></div>`}
 function catItems(){return rows.filter(r=>r.n&&+r.s>0&&!r.hide).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}})}
 async function pubCat(){const it=catItems();if(!it.length){alert('ما كاين حتى منتج بثمن البيع');return}
 if(!confirm('نشر الكتالوج؟ الكليان غيشوفو '+it.length+' منتج دابا.'))return;
 if(!sess){pendPub=true;loginForm();return}
 mbox.innerHTML='<b>⏳ كننشر...</b>';
 try{const r=await api('catalog?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,data:{shop:'Gold Mix',phone:'212664874406',items:it},updated_at:new Date().toISOString()})});
-if(!r.ok)throw new Error(r.status);mbox.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:50px">✅</div><b>تنشر الكتالوج!</b><p>'+it.length+' منتج كيبانو دابا للكليان.</p></div><div class="bar"><button onclick="openCat()">رجع للكتالوج</button><button class="g" onclick="fromCat=false;ov2.classList.remove(\'on\')">سد</button></div>'}
+if(!r.ok)throw new Error(r.status);mbox.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:50px"><svg width="48" height="48" viewBox="0 0 64 64" style="display:block;margin:0 auto 8px"><circle cx="32" cy="32" r="29" fill="none" stroke="#f5b81c" stroke-width="5"/><path d="M19 33l10 10 17-21" fill="none" stroke="#f5b81c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>تنشر الكتالوج!</b><p>'+it.length+' منتج كيبانو دابا للكليان.</p></div><div class="bar"><button onclick="openCat()">رجع للكتالوج</button><button class="g" onclick="fromCat=false;ov2.classList.remove(\'on\')">سد</button></div>'}
 catch(e){mbox.innerHTML='<b>ما تنشراش ('+e.message+')</b><div class="bar"><button onclick="pubCat()">عاود</button><button class="g" onclick="openCat()">رجع</button></div>'}}
-function loginForm(){mbox.innerHTML='<b>🔐 دخول (مرة وحدة فقط)</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الدخول" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
+function loginForm(){mbox.innerHTML='<b>دخول (مرة وحدة فقط)</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الدخول" style="width:100%;padding:12px;margin:6px 0;font-size:17px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
 
 // catalog export + incoming orders
 function expCat(){const items=rows.filter(r=>r.n&&+r.s>0).map(r=>{const k=+r.k||1;const ps=o.su=='pack'?r.s/k:+r.s;return{n:r.n,k:k,piece:Math.round(ps*100)/100,pack:Math.round(ps*k*100)/100,img:r.img||''}});
@@ -234,12 +234,12 @@ async function refresh(){const r=await fetch(SB+'/auth/v1/token?grant_type=refre
 async function api(path,opt){opt=opt||{};let r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{...hd(sess&&sess.t),...(opt.headers||{})}});if(r.status==401&&sess){await refresh();r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{...hd(sess.t),...(opt.headers||{})}})}return r}
 let onl=[];
 async function openIn(){ov2.classList.add('on');
-if(!sess){fromCat=false;mbox.innerHTML='<b>🔐 دخول (مرة وحدة فقط)</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الدخول" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';return}
+if(!sess){fromCat=false;mbox.innerHTML='<b>دخول (مرة وحدة فقط)</b><input id="le" type="email" value="tafraouthjaji@gmail.com" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الدخول" style="width:100%;padding:10px;margin:6px 0;font-size:16px"><div class="bar"><button onclick="doLogin()">دخول</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>';return}
 mbox.innerHTML='<b>⏳ كنجيب الطلبيات...</b>';
 try{const r=await api('orders?select=*&order=created_at.desc');if(!r.ok)throw new Error(r.status);onl=await r.json();drawIn()}catch(e){mbox.innerHTML='<b>ما قدرناش نجيبو الطلبيات</b><div class="bar"><button onclick="openIn()">عاود</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}}
 async function doLogin(){try{await login(le.value.trim(),ndl(lp.value));if(pendPub){pendPub=false;pubCat()}else openIn()}catch(e){alert('كود الدخول غلط')}}
 function drawIn(){mbox.innerHTML='<b>📥 الطلبيات د الكليانات (من الجديد للقديم)</b>'+(onl.map((x,i)=>`<div class="it" style="${x.done?'opacity:.5':''}"><b>${x.client_name}</b> ${x.phone||''} · ${new Date(x.created_at).toLocaleString('fr-FR')}<br>${x.lines.map(l=>`${l.n}: ${l.q} ${l.u=='pack'?'باكي':'حبة'}`).join('<br>')}
-<div class="bar"><button onclick="toBon(${i})">🧾 دير بون</button><button class="g" onclick="markDone(${i})">${x.done?'رجع':'تم ✓'}</button></div></div>`).join('')||'<p>ما كاين حتى طلبية</p>')+'<div class="bar"><button class="g" onclick="openIn()">🔄 جدد</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
+<div class="bar"><button onclick="toBon(${i})">🧾 دير بون</button><button class="g" onclick="markDone(${i})">${x.done?'رجع':'تم ✓'}</button></div></div>`).join('')||'<p>ما كاين حتى طلبية</p>')+'<div class="bar"><button class="g" onclick="openIn()">جدد</button><button class="g" onclick="ov2.classList.remove(\'on\')">سد</button></div>'}
 async function markDone(i){const x=onl[i];await api('orders?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({done:!x.done}),headers:{Prefer:'return=minimal'}});x.done=!x.done;drawIn()}
 function toBon(i){const x=onl[i];od={cl:x.client_name,lines:[],st:'draft'};x.lines.forEach(l=>{const ri=rows.findIndex(r=>norm(r.n)==norm(l.n));if(ri<0){od.lines.push({n:l.n+' ⚠',q:l.q,u:l.u,k:1,pp:0,pu:0,ri:-1});return}const r=rows[ri],pp=unitPrice(r),k=+r.k||1;od.lines.push({n:r.n,q:l.q,u:l.u,k:k,pp:pp,pu:l.u=='pack'?pp*k:pp,ri:ri})});drawOrd()}
 render();
@@ -247,10 +247,10 @@ render();
 // ---- cloud backup of stock (Supabase table stock_backup, one row id='main')
 let sts=+localStorage.getItem('gm_sts')||0,synced=localStorage.getItem('gm_synced')=='1',pushT=null,syncing=false;
 const cl=(t)=>{const e=document.getElementById('cld');if(e)e.textContent=t};
-function touch(){sts=Date.now();localStorage.setItem('gm_sts',sts);if(!sess){cl('☁ ما مربوطش (دخل مرة وحدة)');return}if(!synced){return}cl('☁ ⏳');clearTimeout(pushT);pushT=setTimeout(push,2500)}
+function touch(){sts=Date.now();localStorage.setItem('gm_sts',sts);if(!sess){cl('☁ ما مربوطش (دخل مرة وحدة)');return}if(!synced){return}cl('☁ …');clearTimeout(pushT);pushT=setTimeout(push,2500)}
 async function push(){if(!sess||!synced)return;try{const r=await api('stock_backup?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'main',data:{rows,o,bons,ins},updated_at:new Date(sts).toISOString()})});if(!r.ok)throw new Error(r.status);cl('☁ محفوظ ✓')}catch(e){cl('☁ ✗ ما تحفظاتش، غادي نعاود');clearTimeout(pushT);pushT=setTimeout(push,15000)}}
 function adopt(d){rows=d.rows||[];o=d.o||{bu:'piece',su:'piece'};bons=d.bons||[];ins=d.ins||[];localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(O,JSON.stringify(o));localStorage.setItem('stock_bons_v1',JSON.stringify(bons));localStorage.setItem('stock_in_v1',JSON.stringify(ins));bu.value=o.bu;su.value=o.su;render()}
-async function syncStart(){if(!sess||syncing)return;syncing=true;try{cl('☁ ⏳');const r=await api('stock_backup?id=eq.main&select=data,updated_at');if(!r.ok)throw new Error(r.status);const a=await r.json();const rem=a[0];
+async function syncStart(){if(!sess||syncing)return;syncing=true;try{cl('☁ …');const r=await api('stock_backup?id=eq.main&select=data,updated_at');if(!r.ok)throw new Error(r.status);const a=await r.json();const rem=a[0];
 if(!rem){synced=true;localStorage.setItem('gm_synced','1');if(!sts)sts=Date.now();localStorage.setItem('gm_sts',sts);await push();return}
 const rt=new Date(rem.updated_at).getTime();
 if(!synced){const hasLocal=sts>0;if(!hasLocal||confirm('كاينة نسخة محفوظة فالسحاب.\nOK = نرجّعوها لهاد التيليفون\nسد = نخلي اللي فالتيليفون ونبدلو النسخة د السحاب')){adopt(rem.data);sts=rt;localStorage.setItem('gm_sts',sts)}}
@@ -281,7 +281,7 @@ const LK=document.getElementById('lock');let pinStage=0,pinTmp='',lastHide=0;
 const lockHead=()=>'<span class="lg">'+LOGO+'</span><b style="font-size:22px">Gold Mix</b>'+langBar();
 function showLock(){LK.classList.add('on');const has=localStorage.getItem('gm_pin');
 if(!has){LK.innerHTML=lockHead()+'<div>'+(pinStage?'عاود كتب نفس الكود':'اختار كود سري (4 أرقام) باش تحمي التطبيق')+'</div><input id="pi" type="password" inputmode="numeric" maxlength="12" autocomplete="off" oninput="this.value=nd(this.value)" onkeydown="if(event.key==\'Enter\')setPin()"><button onclick="setPin()">'+(pinStage?'تأكيد':'متابعة')+'</button>';return}
-LK.innerHTML=lockHead()+'<div>دخل الكود</div><input id="pi" type="password" inputmode="numeric" maxlength="12" autocomplete="off" oninput="this.value=nd(this.value);if(this.value.length>=4)tryPin()" onkeydown="if(event.key==\'Enter\')tryPin(true)">'+(localStorage.getItem('gm_cred')?'<button onclick="bio()">👆 البصمة</button>':'')+'<button class="sec" onclick="forgotPin()">نسيت الكود؟</button>';setTimeout(()=>{const p=document.getElementById('pi');p&&p.focus()},100)}
+LK.innerHTML=lockHead()+'<div>دخل الكود</div><input id="pi" type="password" inputmode="numeric" maxlength="12" autocomplete="off" oninput="this.value=nd(this.value);if(this.value.length>=4)tryPin()" onkeydown="if(event.key==\'Enter\')tryPin(true)">'+(localStorage.getItem('gm_cred')?'<button onclick="bio()">البصمة</button>':'')+'<button class="sec" onclick="forgotPin()">نسيت الكود؟</button>';setTimeout(()=>{const p=document.getElementById('pi');p&&p.focus()},100)}
 function nd(x){return String(x).replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'')}
 function ndl(x){return String(x).trim().replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776)}
 async function setPin(){const v=nd(pi.value);if(!/^\d{4,6}$/.test(v)){alert('4 أرقام');return}
@@ -290,7 +290,7 @@ if(v!==pinTmp){alert('ماشي نفس الكود، عاود');pinStage=0;showLoc
 localStorage.setItem('gm_pin',await sha(v));pinStage=0;pinTmp='';offerBio()}
 async function tryPin(f){const v=nd(pi.value);if(await sha(v)===localStorage.getItem('gm_pin')){LK.classList.remove('on')}else if(f||v.length>=6){pi.value='';pi.style.borderColor='#dc2626'}}
 function offerBio(){if(!window.PublicKeyCredential||localStorage.getItem('gm_cred')){LK.classList.remove('on');return}
-LK.innerHTML=lockHead()+'<div>بغيتي تدخل بالبصمة؟</div><button onclick="enBio()">👆 فعل البصمة</button><button class="sec" onclick="LK.classList.remove(\'on\')">لا، غير الكود</button>'}
+LK.innerHTML=lockHead()+'<div>بغيتي تدخل بالبصمة؟</div><button onclick="enBio()">فعل البصمة</button><button class="sec" onclick="LK.classList.remove(\'on\')">لا، غير الكود</button>'}
 async function enBio(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Gold Mix'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'admin',displayName:'Gold Mix'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
 localStorage.setItem('gm_cred',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));LK.classList.remove('on')}catch(e){alert('البصمة ما تفعلاتش، غتبقى كتدخل بالكود');LK.classList.remove('on')}}
 async function bio(){try{const id=Uint8Array.from(atob(localStorage.getItem('gm_cred')),c=>c.charCodeAt(0));await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:id}],userVerification:'required',timeout:60000}});LK.classList.remove('on')}catch(e){}}
