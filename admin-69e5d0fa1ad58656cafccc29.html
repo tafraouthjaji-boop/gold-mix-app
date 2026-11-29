@@ -106,11 +106,30 @@ function exp(){const b=new Blob([JSON.stringify({rows,o})],{type:'application/js
 const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
 function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;
 for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
-function setKey(){const k=prompt('مفتاح Gemini (باش يقرا البون):',localStorage.getItem('gkey')||'');if(k!==null)localStorage.setItem('gkey',k.trim())}
+function setKey(){keyDlg()}
+function keyDlg(after){let d=document.getElementById('gmk');if(d)d.remove();const cur=localStorage.getItem('gkey')||'';
+d=document.createElement('div');d.id='gmk';d.style.cssText='position:fixed;inset:0;background:#000c;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px';
+d.innerHTML='<div style="background:#292524;border:2px solid #f5b81c;border-radius:16px;padding:20px;width:100%;max-width:420px;color:#f5f5f4;text-align:center;font-family:inherit"><div style="font-size:19px;font-weight:700;color:#f5b81c;margin-bottom:6px">مفتاح Gemini</div><div style="font-size:14px;color:#d6d3d1;margin-bottom:12px">هاد المفتاح كيخلي التطبيق يقرا البونات. كيتحفظ غير فهاد التيليفون.</div>'+(cur?'<div style="font-size:13px;color:#a8a29e;margin-bottom:8px">المفتاح الحالي: '+cur.slice(0,4)+'••••'+cur.slice(-3)+'</div>':'')+'<input id="gmki" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(cur?'لصق مفتاح جديد':'لصق المفتاح هنا')+'" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:10px;border:2px solid #f5b81c;background:#1c1917;color:#fff;direction:ltr;text-align:left"><div id="gmkm" style="min-height:44px;margin:10px 0;font-size:15px;line-height:1.5"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="gmkb" style="flex:1;min-width:120px;padding:12px;font-size:16px;font-weight:700;background:#f5b81c;color:#1c1917;border:0;border-radius:10px">حفظ واختبار</button><button id="gmkc" style="padding:12px 18px;font-size:16px;background:#44403c;color:#e7e5e4;border:0;border-radius:10px">سد</button></div>'+(cur?'<button id="gmkd" style="margin-top:12px;background:none;border:0;color:#fca5a5;font-size:14px;text-decoration:underline">مسح المفتاح</button>':'')+'</div>';
+document.body.appendChild(d);const mi=document.getElementById('gmki'),mm=document.getElementById('gmkm'),mb=document.getElementById('gmkb');
+const say=(t,c)=>{mm.style.color=c;mm.textContent=t};
+document.getElementById('gmkc').onclick=()=>d.remove();
+const dd=document.getElementById('gmkd');if(dd)dd.onclick=()=>{localStorage.removeItem('gkey');say('المفتاح تمسح','#f5b81c');setTimeout(()=>d.remove(),1000)};
+mb.onclick=async()=>{const k=mi.value.trim();if(!k){say('لصق المفتاح الأول','#fca5a5');return}
+mb.disabled=true;say('كنجرب المفتاح...','#d6d3d1');
+try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key='+encodeURIComponent(k));
+let j={};try{j=await r.json()}catch(e){}const er=j.error||{},st=er.status||'',msg=er.message||'';
+if(r.ok){localStorage.setItem('gkey',k);say('المفتاح تحفظ، والمفتاح خدام','#86efac');setTimeout(()=>{d.remove();if(after)after()},1300)}
+else if(r.status==429||st=='RESOURCE_EXHAUSTED'){localStorage.setItem('gkey',k);say('المفتاح تحفظ، ولكن كوكل كيقول الحد د الاستعمال وصل. عاود من بعد.','#fcd34d');setTimeout(()=>{d.remove()},2500)}
+else if(st=='INVALID_ARGUMENT'||/API key not valid|API_KEY_INVALID/i.test(msg)||r.status==400)say('المفتاح ماشي صحيح. نسخو من جديد من aistudio.google.com/apikey','#fca5a5');
+else if(r.status==403||st=='PERMISSION_DENIED')say('المفتاح ما عندوش الإذن (403). دير مفتاح جديد فـ aistudio.google.com/apikey','#fca5a5');
+else say('خطأ د كوكل ('+r.status+'). عاود من بعد.','#fca5a5')}
+catch(e){say('ما قدرناش نتصلو بكوكل. شوف الأنترنيت وعاود.','#fca5a5')}
+mb.disabled=false};
+setTimeout(()=>mi.focus(),100)}
 let imp=[];
-cam.onchange=async()=>{const fl=cam.files[0];if(!fl)return;let key=localStorage.getItem('gkey');
-if(!key){setKey();key=localStorage.getItem('gkey');if(!key)return}
-document.title='...';const bar=document.querySelector('header');const hb=bar.innerHTML;bar.textContent='⏳ كنقرا البون...';
+cam.onchange=()=>{const fl=cam.files[0];if(!fl)return;if(!localStorage.getItem('gkey')){keyDlg(()=>scan(fl));return}scan(fl)};
+async function scan(fl){const key=localStorage.getItem('gkey');
+document.title='...';const bar=document.querySelector('header');const hb=bar.innerHTML;bar.textContent='كنقرا البون...';
 try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(fl)});
 const prompt_='This is a supplier delivery note (bon). Extract every product line. Copy the product name/model EXACTLY as printed (keep every letter, digit, size, flavor); never merge or correct names. For each line give: name, packs (number of packs/cartons/boxes), per_pack (pieces per pack, 0 if not printed), unit_price (purchase price as printed, per piece or pack as printed), price_unit ("piece" or "pack"), uncertain (true if you are not sure about any value on that line). Use 0 for unreadable numbers.';
 const body={contents:[{parts:[{text:prompt_},{inline_data:{mime_type:fl.type||'image/jpeg',data:b64}}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},packs:{type:'NUMBER'},per_pack:{type:'NUMBER'},unit_price:{type:'NUMBER'},price_unit:{type:'STRING'},uncertain:{type:'BOOLEAN'}},required:['name','packs','per_pack','unit_price']}}}};
@@ -118,7 +137,7 @@ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gem
 if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
 const arr=JSON.parse(j.candidates[0].content.parts[0].text);showImp(arr)}
 catch(e){alert('ما قدرناش نقراو البون: '+e.message+'\nتأكد من المفتاح ⚙ ولا عاود صور.')}
-bar.innerHTML=hb;cam.value=''};
+bar.innerHTML=hb;cam.value=''}
 function showImp(arr){imp=arr.map(a=>{const n=norm(a.name);let exact=-1,near=-1;
 rows.forEach((r,i)=>{const m=norm(r.n);if(!m||!n)return;if(m==n)exact=i;else if(lev(m,n)<=2&&near<0)near=i});
 return{n:a.name,p:a.packs||0,k:a.per_pack||0,b:a.unit_price||0,s:'',bu:a.price_unit||'piece',unc:!!a.uncertain,exact,near,act:exact>=0?'merge':'new',inc:true}});
@@ -298,10 +317,10 @@ function forgotPin(){LK.innerHTML=lockHead()+'<div>دخل كود الدخول د
 async function resetPin(){try{await login('tafraouthjaji@gmail.com',ndl(fp.value));localStorage.removeItem('gm_pin');localStorage.removeItem('gm_cred');pinStage=0;showLock()}catch(e){alert('كود الدخول غلط')}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lastHide=Date.now();else if(lastHide&&Date.now()-lastHide>60000&&localStorage.getItem('gm_pin'))showLock()});
 showLock();
-</script><script>function gmBusy(){return ov2.classList.contains('on')||document.getElementById('lock').classList.contains('on')}</script>
+</script><script>function gmBusy(){return ov2.classList.contains('on')||document.getElementById('lock').classList.contains('on')||!!document.getElementById('gmk')}</script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-3';
+const GMV='2026-11-29-4';
 (function(){let busy=false;
 async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
 if(typeof gmBusy=='function'&&gmBusy())return;
