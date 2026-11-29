@@ -32,7 +32,7 @@ select{padding:4px;font-size:14px}
 .pos .pr{position:absolute;bottom:10px;inset-inline-start:10px;background:#dc2626;color:#fff;font-weight:800;font-size:30px;padding:4px 14px;border-radius:10px}
 .pos .nm{position:absolute;top:0;left:0;right:0;background:#0009;color:#fff;padding:6px;text-align:center;font-weight:700}
 .bon{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#fff}.bon h3{margin:0;color:#a16207;border-bottom:3px solid #a16207;padding-bottom:6px}
-.bon table{min-width:0;width:100%;font-size:14px}.bon td,.bon th{border:1px solid #cbd5e1;padding:5px;text-align:center}.bon .tot{background:#a16207;color:#fff;font-weight:800;padding:8px;margin-top:8px;border-radius:6px;display:flex;justify-content:space-between}
+.bon table{min-width:0;width:100%;font-size:14px}.bon td,.bon th{border:1px solid #cbd5e1;padding:5px;text-align:center}.bon th{background:#fef3c7;color:#78350f;font-weight:800;font-size:13px}.bon .tot{background:#a16207;color:#fff;font-weight:800;padding:8px;margin-top:8px;border-radius:6px;display:flex;justify-content:space-between}
 
 .top{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.top input[type=search]{grid-column:1/-1}.top .p{grid-column:span 2}.top button{height:52px;padding:0 4px;font-size:16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}.top button.g{height:46px;font-size:15px}
 button.g{background:#e7e5e4;color:#1c1917}
@@ -130,14 +130,26 @@ mb.disabled=false};
 setTimeout(()=>mi.focus(),100)}
 let imp=[];
 cam.onchange=()=>{const fl=cam.files[0];if(!fl)return;if(!localStorage.getItem('gkey')){keyDlg(()=>scan(fl));return}scan(fl)};
+
+const GBASE='https://generativelanguage.googleapis.com/v1beta/';
+async function gErr(r){let m='HTTP '+r.status;try{const e=await r.json();if(e&&e.error&&e.error.message)m+=': '+String(e.error.message).replace(/key=[^&\s]+/g,'').slice(0,160)}catch(x){}return new Error(m)}
+async function gPick(key){const r=await fetch(GBASE+'models?pageSize=200&key='+encodeURIComponent(key));if(!r.ok)throw await gErr(r);const j=await r.json();
+const bad=/lite|tts|live|image|audio|embed|robot|computer|thinking|exp|preview|learnlm|gemma|aqa|imagen|veo/;
+const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-[0-9.]+-flash$/.test(n)&&!bad.test(n)).sort((a,b)=>parseFloat(b.split('-')[1])-parseFloat(a.split('-')[1]));
+if(!c.length)throw new Error('ما لقيت حتى موديل صالح فهاد المفتاح');return c}
+async function gcall(key,body){let tried=[];let cached=localStorage.getItem('gmodel');let list=cached?[cached]:await gPick(key);
+for(let pass=0;pass<2;pass++){for(const m of list){const r=await fetch(GBASE+'models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+if(r.ok){localStorage.setItem('gmodel',m);return await r.json()}
+if(r.status==404||r.status==400&&pass==0&&false){tried.push(m);continue}throw await gErr(r)}
+if(pass==0&&cached){localStorage.removeItem('gmodel');list=await gPick(key);continue}break}
+throw new Error('HTTP 404: الموديل ما كايناش ('+tried.join(', ')+')')}
 async function scan(fl){const key=localStorage.getItem('gkey');
 document.title='...';const bar=document.querySelector('header');const hb=bar.innerHTML;bar.textContent='كنقرا البون...';
 try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(fl)});
 const prompt_='This is a supplier delivery note (bon). Extract every product line. Copy the product name/model EXACTLY as printed (keep every letter, digit, size, flavor); never merge or correct names. For each line give: name, packs (number of packs/cartons/boxes), per_pack (pieces per pack, 0 if not printed), unit_price (purchase price as printed, per piece or pack as printed), price_unit ("piece" or "pack"), uncertain (true if you are not sure about any value on that line). Use 0 for unreadable numbers.';
 const body={contents:[{parts:[{text:prompt_},{inline_data:{mime_type:fl.type||'image/jpeg',data:b64}}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},packs:{type:'NUMBER'},per_pack:{type:'NUMBER'},unit_price:{type:'NUMBER'},price_unit:{type:'STRING'},uncertain:{type:'BOOLEAN'}},required:['name','packs','per_pack','unit_price']}}}};
-const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
-const arr=JSON.parse(j.candidates[0].content.parts[0].text);showImp(arr)}
+const j=await gcall(key,body);
+const pts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).filter(p=>p.text&&!p.thought);if(!pts.length)throw new Error('الجواب خاوي: '+((j.promptFeedback&&j.promptFeedback.blockReason)||(j.candidates&&j.candidates[0]&&j.candidates[0].finishReason)||''));const arr=JSON.parse(pts[pts.length-1].text);showImp(arr)}
 catch(e){alert('ما قدرناش نقراو البون: '+e.message+'\nتأكد من المفتاح ⚙ ولا عاود صور.')}
 bar.innerHTML=hb;cam.value=''}
 function showImp(arr){imp=arr.map(a=>{const n=norm(a.name);let exact=-1,near=-1;
@@ -175,13 +187,13 @@ function unitPrice(r){return o.su=='pack'?(+r.s||0)/(+r.k||1):(+r.s||0)}
 function openOrd(){od={cl:'',lines:[],st:'draft'};drawOrd();ov2.classList.add('on')}
 function drawOrd(){const tot=od.lines.reduce((a,l)=>a+l.q*l.pu,0);
 mbox.innerHTML=`<b>طلبية جديدة</b><input style="width:100%;padding:9px;margin:6px 0;font-size:16px" placeholder="سمية الكليان" value="${od.cl}" oninput="od.cl=this.value">
-<select id="sel" style="width:100%;padding:9px;font-size:16px"><option value="">+ زيد منتج...</option>${rows.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('')}</select>
+<select id="sel" style="width:100%;padding:9px;font-size:16px"><option value="">${rows.some(r=>(r.n||'').trim())?'+ زيد منتج...':'ما كاين حتى منتج فالستوك، زيدهم الأول'}</option>${rows.map((r,i)=>(r.n||'').trim()?`<option value="${i}">${r.n}</option>`:'').join('')}</select>
 <div class="bon"><h3>BON DE COMMANDE</h3><div style="font-size:13px">${od.cl||'—'} · ${new Date().toLocaleDateString('fr-FR')}</div>
 <table><tr><th>المنتج</th><th>العدد</th><th>الوحدة</th><th>الثمن</th><th>المجموع</th><th></th></tr>
 ${od.lines.map((l,i)=>`<tr><td>${l.n}</td><td><input type="number" style="width:52px" value="${l.q}" oninput="od.lines[${i}].q=+this.value;drawOrd()"></td>
 <td><select onchange="chU(${i},this.value)"><option value="pack" ${l.u=='pack'?'selected':''}>باكي</option><option value="piece" ${l.u=='piece'?'selected':''}>حبة</option></select></td>
 <td>${f(l.pu)}</td><td>${f(l.q*l.pu)}</td><td><button class="x" onclick="od.lines.splice(${i},1);drawOrd()">✕</button></td></tr>`).join('')}</table>
-<div class="tot"><span>'+PL.nt+'</span><span>${f(tot)} DH</span></div></div>
+<div class="tot"><span>المجموع الصافي</span><span>${f(tot)} DH</span></div></div>
 <div class="bar"><button onclick="saveOrd()">حفظ البون (باش نكملو من بعد)</button><button onclick="printBon(od,'80')">تيكي 80mm</button><button onclick="printBon(od,'a4')">A4</button><button class="g" onclick="ov2.classList.remove('on')">سد</button></div>`;
 document.getElementById('sel').onchange=e=>{if(e.target.value==='')return;const r=rows[+e.target.value];const perPiece=unitPrice(r);od.lines.push({n:r.n,q:1,u:'pack',k:+r.k||1,pp:perPiece,pu:perPiece*(+r.k||1),ri:+e.target.value});drawOrd()}}
 function chU(i,u){const l=od.lines[i];l.u=u;l.pu=u=='pack'?l.pp*l.k:l.pp;drawOrd()}
@@ -331,7 +343,7 @@ function switchShop(x){if(x===SHOP)return;try{localStorage.setItem('gm_shop',x)}
 </script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-6';
+const GMV='2026-11-29-8';
 (function(){let busy=false;
 async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
 if(typeof gmBusy=='function'&&gmBusy())return;
