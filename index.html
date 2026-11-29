@@ -29,15 +29,19 @@ button{background:linear-gradient(135deg,#fde68a,#f5b81c 55%,#d4900a);color:#1c1
 <script>
 const C=window.CATALOG||{shop:'',phone:'212664874406',items:[]};
 const q={};
+var touched=false,pendCart=null;try{pendCart=JSON.parse(localStorage.getItem('gm_cart')||'null');if(pendCart&&Date.now()-pendCart.t>3600000)pendCart=null;localStorage.removeItem('gm_cart')}catch(e){}
 function drawCat(){document.getElementById('g').innerHTML=!C.items.length?'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#d6d3d1">الكتالوج كيتحضر، رجع قريب</p>':C.items.map((it,i)=>`<div class="c">${it.img?`<img src="${it.img}">`:'<div class="ph"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 12l14-7 14 7v16l-14 7-14-7z M6 12l14 7 14-7 M20 19v16" fill="none" stroke="#f5b81c" stroke-width="2.5" stroke-linejoin="round"/></svg></div>'}<div class="b"><b>${it.n}</b>
 <div class="pr" id="p${i}">${it.pack} DH</div><div class="sm">${it.k} حبة فالباكي · ${it.piece} DH للحبة</div>
-<div style="margin-top:6px"><input type="number" min="0" inputmode="numeric" placeholder="0" oninput="q[${i}].q=+this.value;cnt()"> <select onchange="q[${i}].u=this.value;document.getElementById('p${i}').textContent=(this.value=='pack'?${it.pack}:${it.piece})+' DH'"><option value="pack">باكي</option><option value="piece">حبة</option></select></div></div></div>`).join('');
+<div style="margin-top:6px"><input type="number" min="0" inputmode="numeric" placeholder="0" oninput="touched=true;q[${i}].q=+this.value;cnt()"> <select onchange="q[${i}].u=this.value;document.getElementById('p${i}').textContent=(this.value=='pack'?${it.pack}:${it.piece})+' DH'"><option value="pack">باكي</option><option value="piece">حبة</option></select></div></div></div>`).join('');
 C.items.forEach((_,i)=>q[i]={q:0,u:'pack'});
+if(pendCart&&!touched){try{const inp=document.querySelectorAll('#g input[type=number]'),sel=document.querySelectorAll('#g select');C.items.forEach((it,i)=>{const c=pendCart.c&&pendCart.c[it.n];if(c){q[i]={q:c.q,u:c.u};if(inp[i])inp[i].value=c.q||'';if(sel[i]){sel[i].value=c.u;sel[i].onchange()}}})}catch(e){}}
 cnt()}
 drawCat();
 fetch('https://idzjboaqluomvbzghfdb.supabase.co/rest/v1/catalog?id=eq.1&select=data',{headers:{apikey:'sb_publishable_ieRhv3taGw5OfXSuBkxcUA_O9EniqEY'}}).then(r=>r.json()).then(j=>{if(j[0]&&j[0].data&&j[0].data.items&&j[0].data.items.length){C.items=j[0].data.items;if(j[0].data.phone)C.phone=j[0].data.phone;drawCat()}}).catch(()=>{});
 var okT=null;function okShow(){ok.classList.add('on');window.scrollTo(0,0);clearTimeout(okT);okT=setTimeout(closeOk,2500)}
 function closeOk(){clearTimeout(okT);ok.classList.remove('on')}
+function gmBusy(){return ov.classList.contains('on')||ok.classList.contains('on')}
+function gmBeforeReload(){try{const c={};C.items.forEach((it,i)=>{if(q[i]&&q[i].q>0)c[it.n]={q:q[i].q,u:q[i].u}});if(Object.keys(c).length)localStorage.setItem('gm_cart',JSON.stringify({t:Date.now(),c}))}catch(e){}}
 function lines(){return C.items.map((it,i)=>({it,x:q[i]})).filter(a=>a.x.q>0)}
 function cnt(){document.getElementById('n').textContent=lines().length}
 function co(){const L=lines();if(!L.length){alert('اختار منتج وعدد');return}
@@ -65,4 +69,15 @@ document.querySelectorAll('header').forEach(h=>h.insertAdjacentHTML('beforeend',
 document.documentElement.lang=LANG;document.documentElement.dir=LANG=='ar'?'rtl':'ltr';
 tnode(document.body);_ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','data-l']});
 
-</script></body></html>
+</script><script>
+// auto-update: reload when a newer published version exists
+const GMV='2026-11-29-3';
+(function(){let busy=false;
+async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
+if(typeof gmBusy=='function'&&gmBusy())return;
+if(typeof gmBeforeReload=='function')gmBeforeReload();
+location.replace(location.pathname+'?t='+Date.now())}catch(e){}finally{busy=false}}
+setTimeout(chk,4000);setInterval(chk,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,800)});window.addEventListener('focus',()=>setTimeout(chk,800))})();
+</script>
+</body></html>
