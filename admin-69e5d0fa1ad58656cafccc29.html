@@ -298,4 +298,16 @@ function forgotPin(){LK.innerHTML=lockHead()+'<div>دخل كود الدخول د
 async function resetPin(){try{await login('tafraouthjaji@gmail.com',ndl(fp.value));localStorage.removeItem('gm_pin');localStorage.removeItem('gm_cred');pinStage=0;showLock()}catch(e){alert('كود الدخول غلط')}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lastHide=Date.now();else if(lastHide&&Date.now()-lastHide>60000&&localStorage.getItem('gm_pin'))showLock()});
 showLock();
-</script></body></html>
+</script><script>function gmBusy(){return ov2.classList.contains('on')||document.getElementById('lock').classList.contains('on')}</script>
+<script>
+// auto-update: reload when a newer published version exists
+const GMV='2026-11-29-3';
+(function(){let busy=false;
+async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
+if(typeof gmBusy=='function'&&gmBusy())return;
+if(typeof gmBeforeReload=='function')gmBeforeReload();
+location.replace(location.pathname+'?t='+Date.now())}catch(e){}finally{busy=false}}
+setTimeout(chk,4000);setInterval(chk,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,800)});window.addEventListener('focus',()=>setTimeout(chk,800))})();
+</script>
+</body></html>
