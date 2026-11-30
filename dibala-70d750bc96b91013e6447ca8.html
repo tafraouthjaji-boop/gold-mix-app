@@ -71,13 +71,20 @@ tnode(document.body);_ob.observe(document.body,{childList:true,subtree:true,char
 
 </script><script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-d2';
-(function(){let busy=false;
-async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
-if(typeof gmBusy=='function'&&gmBusy())return;
-if(typeof gmBeforeReload=='function')gmBeforeReload();
-location.replace(location.pathname+'?t='+Date.now())}catch(e){}finally{busy=false}}
-setTimeout(chk,4000);setInterval(chk,300000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,800)});window.addEventListener('focus',()=>setTimeout(chk,800))})();
+const GMV='2026-11-30-5';
+(function(){let busy=false,pend=null,tm=null,last=0;
+function toast(m){let d=document.getElementById('gmup');if(!d){d=document.createElement('div');d.id='gmup';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#16a34a;color:#fff;font:700 17px sans-serif;padding:10px 20px;border-radius:12px;z-index:99999;box-shadow:0 4px 14px #0006';document.body.appendChild(d)}d.textContent=m}
+function apply(){if(!pend)return;let b=false;try{b=typeof gmBusy=='function'&&gmBusy()}catch(e){}
+if(b){if(!tm)tm=setInterval(apply,4000);return}
+if(tm){clearInterval(tm);tm=null}
+try{const a=document.activeElement;if(a&&a.blur)a.blur()}catch(e){}
+try{if(typeof gmBeforeReload=='function')gmBeforeReload()}catch(e){}
+toast('تحديث...');setTimeout(()=>location.replace(location.pathname+'?t='+Date.now()),700)}
+async function chk(){if(busy)return;busy=true;last=Date.now();try{let r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store',headers:{Range:'bytes=-8000'}});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='(\d{4}-\d\d-\d\d-[^']+)'/);if(!m)return;if(m[1]===GMV){pend=null;return}pend=m[1];apply()}catch(e){}finally{busy=false}}
+const soon=()=>setTimeout(chk,500);
+setTimeout(chk,1500);setInterval(()=>{if(!document.hidden)chk()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});
+window.addEventListener('focus',soon);window.addEventListener('pageshow',soon);window.addEventListener('online',soon);window.addEventListener('resume',soon);
+document.addEventListener('touchstart',()=>{if(Date.now()-last>30000)chk()},{passive:true})})();
 </script>
 </body></html>
