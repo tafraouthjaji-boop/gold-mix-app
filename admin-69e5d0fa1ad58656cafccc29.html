@@ -239,7 +239,7 @@ rows.map((r,i)=>{if(!r.n)return'';const ok=+r.s>0;const k=+r.k||1,pc=o.su=='pack
 return `<div class="cc ${r.hide||!ok?'off':''}"><label class="ck"><input type="checkbox" ${!r.hide&&ok?'checked':''} ${ok?'':'disabled'} onchange="rows[${i}].hide=!this.checked;save();openCat()"></label>
 <div class="ci">${r.img?`<img src="${r.img}">`:'<div class="np">📦</div>'}</div>
 <div class="cn"><input class="ce" value="${r.n.replace(/"/g,'&quot;')}" onchange="cEd(${i},'n',this.value)"><div class="cr"><label>ثمن البيع (${o.su=='pack'?'الباكي':'الحبة'})<input type="number" inputmode="decimal" value="${r.s}" onchange="cEd(${i},'s',this.value)"></label><label>حبات/باكي<input type="number" inputmode="numeric" value="${r.k}" onchange="cEd(${i},'k',this.value)"></label></div><div class="sm2">${ok?f(Math.round(pc*100)/100)+' DH للحبة · '+f(Math.round(pc*k*100)/100)+' DH للباكي':'⚠ حط ثمن البيع'}</div>
-<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">من الگاليري</button>${r.img?` <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="delph(${i})">مسح التصويرة</button>`:''} <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="cDel(${i})">مسح المنتج</button></div></div>`}).join('')+`<div class="bar"><button class="g" onclick="cNew()">+ منتج جديد فالكتالوج</button></div>`+
+<button class="cb2" onclick="photo(${i})">📷 ${r.img?'بدل التصويرة':'زيد تصويرة'}</button> <button class="cb2" onclick="gal(${i})">من الگاليري</button>${r.img?`<div style="margin-top:6px"><button class="cb2" style="background:#dc2626;color:#fff;font-weight:800;font-size:16px;padding:10px 14px;width:100%" onclick="delph(${i})">✕ مسح التصويرة</button></div>`:''} <button class="cb2" style="background:#fee2e2;color:#991b1b" onclick="cDel(${i})">مسح المنتج</button></div></div>`}).join('')+`<div class="bar"><button class="g" onclick="cNew()">+ منتج جديد فالكتالوج</button></div>`+
 `<div class="bar" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button onclick="pubCat()">نشر الكتالوج (${vis} منتج)</button><button class="g" onclick="fromCat=false;ov2.classList.remove('on')">سد</button></div>`}
 function cEd(i,k,v){if(k=='n'){v=(v||'').trim();if(!v){openCat();return}rows[i].n=v}else rows[i][k]=v;save();openCat()}
 function cDel(i){if(!confirm('مسح "'+rows[i].n+'" نهائيا (من الستوك والكتالوج)؟\nمن بعد كليكي نشر الكتالوج.'))return;rows.splice(i,1);save();openCat()}
@@ -350,7 +350,7 @@ function switchShop(x){if(x===SHOP)return;try{localStorage.setItem('gm_shop',x)}
 </script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-29-11';
+const GMV='2026-11-30-1';
 (function(){let busy=false;
 async function chk(){if(busy)return;busy=true;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const GMV='([^']+)'/);if(!m||m[1]===GMV)return;
 if(typeof gmBusy=='function'&&gmBusy())return;
