@@ -84,7 +84,7 @@ body.db .tl.t1{background:#7a1230}
 <div class="opt">
 <label id="bulbl">ثمن الشراء ديال: <select id="bu"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label>
 <label>ثمن البيع ديال: <select id="su"><option value="piece">الحبة</option><option value="pack">الباكي</option></select></label></div>
-<div style="padding:4px 10px"><button id="svb" onclick="saveNow()" style="width:100%;padding:14px;font-size:19px;font-weight:800;background:#15803d;color:#fff;border-radius:12px">حفظ</button></div><div id="toast" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14532d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:700;display:none;z-index:99999;max-width:88vw;text-align:center"></div>
+<div style="padding:4px 10px"><button id="svb" onclick="saveNow()" style="width:100%;padding:14px;font-size:19px;font-weight:800;background:#15803d;color:#fff;border-radius:12px">حفظ</button></div><div style="padding:4px 10px;margin-top:8px"><button id="hlb" class="g" onclick="togList()" style="width:100%;padding:14px;font-size:18px;font-weight:800;border-radius:12px"></button></div><div id="toast" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14532d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:700;display:none;z-index:99999;max-width:88vw;text-align:center"></div>
 <div class="wrap"><table><thead><tr>
 <th>المنتج</th><th>عدد الباكيات</th><th>الحبات فكل باكي</th><th>مجموع الحبات</th><th>ثمن الشراء</th><th>ثمن البيع</th><th>مجموع الشراء</th><th>مجموع البيع</th><th>الربح</th><th></th></tr></thead>
 <tbody id="tb"></tbody>
@@ -114,16 +114,20 @@ return`<tr><td class="name"><input value="${r.n.replace(/"/g,'&quot;')}" oninput
 <td class="n" data-l="مجموع الشراء" id="b${i}">${f(c.buy)}</td><td class="n" data-l="مجموع البيع" id="s${i}">${f(c.sell)}</td>
 <td class="n ${c.g>=0||!c.hb?'profit':'loss'}" data-l="الربح" id="g${i}">${c.hb?f(c.g):'-'}</td>
 <td class="dl"><button class="x" onclick="del(${i})">✕</button></td></tr>`}).join('');
-tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tgx);tg_.className=tgx>=0?'profit':'loss'}
+tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tgx);tg_.className=tgx>=0?'profit':'loss';hlApply()}
 const tbEl=document.getElementById('tb'),tp_=document.getElementById('tp'),tpc_=document.getElementById('tpc'),tb_=document.getElementById('tb2'),ts_=document.getElementById('ts'),tg_=document.getElementById('tg');
 function ed(i,k,v){rows[i][k]=k=='n'?v:v;save();const c=calc(rows[i]);
 if(k!='n'){document.getElementById('c'+i).textContent=f(c.pc);document.getElementById('b'+i).textContent=f(c.buy);document.getElementById('s'+i).textContent=f(c.sell);const g=document.getElementById('g'+i);g.textContent=c.hb?f(c.g):'-';g.className='n '+(c.g>=0||!c.hb?'profit':'loss');totals()}}
 function totals(){let tp=0,tpc=0,tb=0,ts=0,tg=0;rows.forEach(r=>{const c=calc(r);tp+=+r.p||0;tpc+=c.pc;tb+=c.buy;ts+=c.sell;if(c.hb)tg+=c.g});
 tp_.textContent=f(tp);tpc_.textContent=f(tpc);tb_.textContent=f(tb);ts_.textContent=f(ts);tg_.textContent=f(tg);tg_.className=tg>=0?'profit':'loss'}
-function add(){rows.push({n:'',p:'',k:'',b:'',s:''});q.value='';save();render();const a=document.querySelectorAll('td.name input');a[a.length-1].focus()}
+var HLK='gm_hide_list'+(typeof SHOP!='undefined'&&SHOP=='db'?'_db':'');
+function hlApply(){let h=0;try{h=localStorage.getItem(HLK)=='1'}catch(e){}const b=document.getElementById('hlb'),t=document.getElementById('tb');if(!b||!t)return;t.style.display=h?'none':'';b.textContent=h?'إظهار المنتجات ('+rows.length+')':'إخفاء المنتجات';b.style.background=h?'#a16207':'#e7e5e4';b.style.color=h?'#fff':'#1c1917'}
+function togList(){let h=0;try{h=localStorage.getItem(HLK)=='1'}catch(e){}try{localStorage.setItem(HLK,h?'0':'1')}catch(e){}hlApply()}
+function showList(){try{localStorage.setItem(HLK,'0')}catch(e){}hlApply()}
+function add(){showList();rows.push({n:'',p:'',k:'',b:'',s:''});q.value='';save();render();const a=document.querySelectorAll('td.name input');a[a.length-1].focus()}
 function del(i){if(confirm('مسح هاد المنتج؟')){rows.splice(i,1);save();render()}}
 bu.onchange=su.onchange=()=>{o={bu:bu.value,su:su.value};save();render()};
-q.oninput=render;
+q.oninput=()=>{if(q.value)showList();render()};
 function exp(){const b=new Blob([JSON.stringify({rows,o})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(SHOP=='db'?'dibala':'goldmix')+'-stock-backup.json';a.click()}
 const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
 function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;
@@ -404,7 +408,7 @@ function switchShop(x){if(x===SHOP)return;try{localStorage.setItem('gm_shop',x)}
 </script>
 <script>
 // auto-update: reload when a newer published version exists
-const GMV='2026-11-30-12';
+const GMV='2026-11-30-13';
 (function(){let busy=false,pend=null,tm=null,last=0;
 function toast(m){let d=document.getElementById('gmup');if(!d){d=document.createElement('div');d.id='gmup';d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#16a34a;color:#fff;font:700 17px sans-serif;padding:10px 20px;border-radius:12px;z-index:99999;box-shadow:0 4px 14px #0006';document.body.appendChild(d)}d.textContent=m}
 function apply(){if(!pend)return;let b=false;try{b=typeof gmBusy=='function'&&gmBusy()}catch(e){}
